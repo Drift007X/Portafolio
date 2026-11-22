@@ -712,6 +712,24 @@ window.SITE = {
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/rose-diamond"
     },
     {
+      "titulo": "Funky",
+      "categoria": "Skins",
+      "anio": 2026,
+      "persona": "Funky_Ghst",
+      "fecha": "2026-11-20",
+      "redesPersona": [
+        {
+          "nombre": "Twitter",
+          "url": "https://x.com/Funky_Ghst"
+        }
+      ],
+      "skin": "assets/skins/funky_2026.png",
+      "destacado": false,
+      "descripcion": "",
+      "descarga": "assets/skins/funky_2026.png",
+      "url": ""
+    },
+    {
       "titulo": "Perror (Match)",
       "categoria": "Skins",
       "anio": 2026,
