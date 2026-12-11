@@ -20,23 +20,18 @@
   <meta name="twitter:description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
   <meta name="twitter:image" content="https://drift007x.github.io/Portafolio/assets/img/og.png">
   <link rel="icon" href="assets/img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Barlow+Condensed:ital,wght@1,800&amp;family=JetBrains+Mono:wght@600&amp;display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Barlow+Condensed:ital,wght@1,800&amp;family=JetBrains+Mono:wght@600&amp;display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Barlow+Condensed:ital,wght@1,800&amp;family=JetBrains+Mono:wght@600&amp;display=swap"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin-600-normal.woff2" crossorigin>
   <script>
-    // Espera a las fuentes (máx. 1,2 s) antes de mostrar la entrada animada
-    (function (d) {
-      var h = d.documentElement; h.classList.add('fl');
-      var done = function () { h.classList.remove('fl'); };
-      setTimeout(done, 1200);
-      if (d.fonts && d.fonts.load) Promise.all([
-        d.fonts.load('800 italic 1em "Barlow Condensed"'),
-        d.fonts.load('500 1em "Barlow"')
-      ]).then(done, done);
-    })(document);
+    // Si ya viste una página en esta visita, no se repite la animación de entrada
+    (function (h) {
+      try { if (sessionStorage.getItem('visto')) h.classList.add('vuelta'); else sessionStorage.setItem('visto', '1'); } catch (e) {}
+    })(document.documentElement);
   </script>
+  <!-- Espera a que el contenido esté armado antes de mostrar la página (sin parpadeo) -->
+  <link rel="expect" href="#listo" blocking="render">
   <link rel="preload" as="image" href="assets/img/perfil.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -53,7 +48,7 @@
         <span></span><span></span>
       </button>
       <nav id="menu" class="links" aria-label="Secciones">
-        <a href="#proyectos" class="tab"><span>Proyectos</span></a>
+        <a href="apps.html" class="tab"><span>Apps</span></a>
         <a href="portafolio.html" class="tab"><span>Portafolio</span></a>
         <a href="contacto.html" class="btn btn--main btn--sm nav-cta"><span>Contacto</span></a>
       </nav>
@@ -89,19 +84,15 @@
     </div>
   </section>
 
-  <!-- PROYECTOS -->
-  <section id="proyectos" class="work">
+  <!-- EXPERIENCIA -->
+  <section id="experiencia" class="work xp" data-xp-section hidden>
     <div class="work-stripes" aria-hidden="true"><span></span><span></span></div>
     <div class="wrap">
       <div class="work-head">
-        <span class="mono"><span class="dot">◆</span> Lo que construyo</span>
-        <h2 class="dsp">Proyectos</h2>
+        <span class="mono"><span class="dot">◆</span> Con quién trabajé</span>
+        <h2 class="dsp">Experiencia</h2>
       </div>
-      <div class="work-grid" data-proyectos></div>
-      <div class="work-more">
-        <a href="proyectos.html" class="btn"><span>Ver más
-          <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      </div>
+      <div class="xp-grid" data-experiencia></div>
     </div>
   </section>
 
@@ -117,5 +108,9 @@
   <script src="js/i18n.js"></script>
   <script src="data/site.js"></script>
   <script src="js/main.js"></script>
+  <span id="listo" hidden></span>
+  <script type="speculationrules">
+  { "prerender": [{ "source": "list", "urls": ["index.html", "apps.html", "portafolio.html", "contacto.html"], "eagerness": "moderate" }] }
+  </script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drift007_</title>
+  <meta name="description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
+  <meta name="theme-color" content="#4B7BEC">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Drift007_">
+  <meta property="og:title" content="Drift007_">
+  <meta property="og:description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
+  <meta property="og:url" content="https://drift007x.github.io/Portafolio/apps.html">
+  <meta property="og:image" content="https://drift007x.github.io/Portafolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Drift007_ · Designer · Argentina">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drift007_">
+  <meta name="twitter:description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
+  <meta name="twitter:image" content="https://drift007x.github.io/Portafolio/assets/img/og.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin-600-normal.woff2" crossorigin>
+  <script>
+    // Si ya viste una página en esta visita, no se repite la animación de entrada
+    (function (h) {
+      try { if (sessionStorage.getItem('visto')) h.classList.add('vuelta'); else sessionStorage.setItem('visto', '1'); } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <!-- Espera a que el contenido esté armado antes de mostrar la página (sin parpadeo) -->
+  <link rel="expect" href="#listo" blocking="render">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar" data-topbar>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Ir al inicio">
+        <span class="brand-mark"><img class="brand-img" src="assets/img/perfil-sm.webp" alt="" width="40" height="40"></span>
+        <span class="dsp brand-name" data-nombre>Drift007_</span>
+        <span class="crumb dsp" aria-hidden="true"><span class="crumb-sep">/</span>Apps</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="links" aria-label="Secciones">
+        <a href="apps.html" class="tab tab--on" aria-current="page"><span>Apps</span></a>
+        <a href="portafolio.html" class="tab"><span>Portafolio</span></a>
+        <a href="contacto.html" class="btn btn--main btn--sm nav-cta"><span>Contacto</span></a>
+      </nav>
+    </div>
+    <div class="topbar-line" aria-hidden="true"></div>
+  </header>
+
+  <main class="page" id="contenido">
+    <div class="work-stripes" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap">
+      <div class="work-head">
+        <span class="mono e1"><span class="dot dot--soon">◆</span> Hechas por mí · llegan pronto</span>
+        <h1 class="dsp page-title e2">Apps</h1>
+      </div>
+      <div class="apps e3" data-apps></div>
+      <section class="apps-info e4" aria-labelledby="apps-info-t">
+        <h2 class="dsp apps-info-t" id="apps-info-t">Cuando salgan</h2>
+        <ol class="apps-steps">
+          <li><span class="dsp apps-n apps-n--1">1</span><p>Se actualizan solas al abrirlas. Instalás una vez y listo.</p></li>
+          <li><span class="dsp apps-n apps-n--2">2</span><p>Si Windows avisa «SmartScreen», tocá <strong>Más información → Ejecutar igual</strong>.</p></li>
+          <li><span class="dsp apps-n apps-n--3">3</span><p>¿Algo falla? Escribime por Discord y lo vemos.</p></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="diamond" aria-hidden="true"></span>
+      <button class="mono copy" type="button" data-discord><span class="copy-in">Discord: <strong data-discord-user>Drift007_</strong> <span class="copy-hint">Copiar</span></span></button>
+      <span class="mono stamp" data-trayectoria>Desde 2022 — 2026</span>
+    </div>
+  </footer>
+
+  <script src="data/traducciones.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="data/site.js"></script>
+  <script src="js/main.js"></script>
+  <span id="listo" hidden></span>
+  <script type="speculationrules">
+  { "prerender": [{ "source": "list", "urls": ["index.html", "apps.html", "portafolio.html", "contacto.html"], "eagerness": "moderate" }] }
+  </script>
+</body>
+</html>

@@ -14,5 +14,6 @@ window.TRADUCCIONES = {
   "Traje": "Suit",
   "Uniforme": "Uniform",
   "Casual": "Casual",
-  "Mascara": "Mask"
+  "Mascara": "Mask",
+  "Raiikhyn": "Raiikhyn"
 };

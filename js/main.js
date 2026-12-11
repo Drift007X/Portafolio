@@ -123,6 +123,76 @@
     });
   }
 
+  // Experiencia (portada): estudios, servidores y gente con la que trabajé
+  var xpBox = document.querySelector('[data-experiencia]');
+  if (xpBox && S.experiencia && S.experiencia.length) {
+    document.querySelector('[data-xp-section]').hidden = false;
+    S.experiencia.forEach(function (x) {
+      var card = document.createElement(x.url ? 'a' : 'article');
+      card.className = 'xp-card';
+      if (x.url) { card.href = x.url; card.target = '_blank'; card.rel = 'noopener'; }
+      card.innerHTML =
+        '<span class="xp-logo"></span>' +
+        '<span class="xp-body">' +
+          '<span class="mono xp-tipo"></span>' +
+          '<span class="dsp xp-name"></span>' +
+          '<span class="xp-rol"></span>' +
+          '<span class="xp-det"></span>' +
+          '<span class="mono xp-per"></span>' +
+        '</span>' +
+        (x.url ? '<svg class="ic xp-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>' : '');
+      var lg = card.querySelector('.xp-logo');
+      if (x.logo) {
+        var im = document.createElement('img'); im.alt = 'Logo de ' + x.nombre; im.src = x.logo; im.width = 72; im.height = 72; im.loading = 'lazy';
+        lg.appendChild(im);
+      } else {
+        lg.classList.add('xp-logo--ini'); lg.textContent = (x.nombre || '?').slice(0, 2);
+      }
+      var set = function (sel, txt) { var el = card.querySelector(sel); if (txt) el.textContent = txt; else el.remove(); };
+      set('.xp-tipo', x.tipo); set('.xp-name', x.nombre); set('.xp-rol', x.rol); set('.xp-det', x.detalle); set('.xp-per', x.periodo);
+      xpBox.appendChild(card);
+    });
+  }
+
+  // Apps
+  var appsBox = document.querySelector('[data-apps]');
+  if (appsBox && S.apps) {
+    S.apps.forEach(function (a, i) {
+      var card = document.createElement('article');
+      card.className = 'app';
+      var listo = !!a.descarga;
+      var feats = (a.funciones || []).map(function (f) {
+        return '<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span></span></li>';
+      }).join('');
+      card.innerHTML =
+        '<div class="app-media"><span class="mono wnum"></span><img class="app-logo" alt="" width="220" height="220"></div>' +
+        '<div class="app-body">' +
+          '<div class="app-meta"><span class="mono app-badge"><span></span></span><span class="mono app-sys"></span></div>' +
+          '<h2 class="dsp app-name"></h2>' +
+          '<p class="app-desc"></p>' +
+          (feats ? '<ul class="app-feats">' + feats + '</ul>' : '') +
+          '<div class="app-foot">' +
+            (listo
+              ? '<a class="btn btn--main" target="_blank" rel="noopener"><span>Descargar <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg></span></a>'
+              : '<button class="btn btn--off" type="button" disabled><span>Próximamente</span></button><span class="mono app-note">Aviso por mis redes cuando salga</span>') +
+          '</div>' +
+        '</div>';
+      card.querySelector('.wnum').textContent = String(i + 1).padStart(2, '0');
+      var img = card.querySelector('.app-logo');
+      if (a.logo) { img.src = a.logo; img.alt = 'Logo de ' + a.nombre; } else { img.remove(); }
+      var badge = card.querySelector('.app-badge');
+      badge.classList.add(listo ? 'app-badge--ok' : 'app-badge--soon');
+      badge.firstChild.textContent = a.estado || (listo ? 'Disponible' : 'Próximamente');
+      card.querySelector('.app-sys').textContent = a.sistema || '';
+      card.querySelector('.app-name').textContent = a.nombre;
+      card.querySelector('.app-desc').textContent = a.detalle || '';
+      var lis = card.querySelectorAll('.app-feats li span');
+      (a.funciones || []).forEach(function (f, j) { lis[j].textContent = f; });
+      if (listo) card.querySelector('.app-foot a').href = a.descarga;
+      appsBox.appendChild(card);
+    });
+  }
+
   // Discord: copiar usuario
   var dc = document.querySelector('[data-discord]');
   if (dc) {
@@ -146,7 +216,8 @@
       Skins: '<path d="M8 2h8v7H8zM5 10h14v6H5zM8 16h3v6H8zM13 16h3v6h-3z"/>',
       Renders: '<path d="M3 6h4l2-3h6l2 3h4v14H3z"/><path d="M8 13a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>',
       Modelos: '<path d="M12 2L3 20h18z"/><path d="M12 2v18M7.5 11h9"/>',
-      RP: '<path d="M3 3h11v11H3z"/><path d="M10 10h11v11H10z"/>'
+      RP: '<path d="M3 3h11v11H3z"/><path d="M10 10h11v11H10z"/>',
+      Capas: '<path d="M6 3h12v15l-6 3-6-3z"/><path d="M6 8h12"/>'
     };
     var cats = (S.categorias || []).map(function (c) { return typeof c === 'string' ? { nombre: c, desc: '' } : c; });
     var items = S.portafolio;
@@ -231,7 +302,8 @@
       var parts = [p, k, k.head, k.body, k.rightArm, k.leftArm, k.rightLeg, k.leftLeg];
       if (!v._base) v._base = parts.map(function (o) { return o.position.clone(); });
       parts.forEach(function (o, i) { o.position.copy(v._base[i]); o.rotation.set(0, 0, 0); });
-      p.rotation.y = 0.5;
+      // Con capa se muestra de espaldas (y un poco de costado)
+      p.rotation.y = v._back ? Math.PI - 0.5 : 0.5;
     }
 
     // Pose de la tarjeta: parado derecho, girado mostrando el frente y el costado izquierdo
@@ -242,10 +314,11 @@
 
     // Vistas previas: un solo visor para todas, que se libera al terminar
     var snapCache = {}, snapQueue = [], snapViewer = null, snapBusy = false, snapIdle = null;
-    function snapshot(path) {
-      if (snapCache[path]) return snapCache[path];
-      snapCache[path] = new Promise(function (res) { snapQueue.push({ path: path, res: res }); runSnaps(); });
-      return snapCache[path];
+    function snapshot(path, cape) {
+      var key = path + (cape ? '|' + cape : '');
+      if (snapCache[key]) return snapCache[key];
+      snapCache[key] = new Promise(function (res) { snapQueue.push({ path: path, cape: cape, res: res }); runSnaps(); });
+      return snapCache[key];
     }
     function runSnaps() {
       if (snapBusy || !snapQueue.length) return;
@@ -262,7 +335,22 @@
       }
       var done = function (url) { job.res(url); snapBusy = false; if (snapQueue.length) runSnaps(); else snapIdle = setTimeout(freeSnaps, 1500); };
       Promise.resolve(snapViewer.loadSkin(skinSrc(job.path))).then(function () {
+        if (job.cape) return snapViewer.loadCape(skinSrc(job.cape), { backEquipment: 'cape' });
+        snapViewer.resetCape();
+      }).then(function () {
         snapViewer._base = null;
+        if (job.cape) {
+          // Capa: cuerpo entero, de espaldas
+          snapViewer._back = true;
+          poseIdle(snapViewer);
+          snapViewer.zoom = 0.8;
+          snapViewer.render();
+          var urlC = snapViewer.canvas.toDataURL('image/png');
+          snapViewer._back = false; snapViewer.zoom = 1.7;
+          snapViewer.resetCape();
+          done(urlC);
+          return;
+        }
         posePreview(snapViewer);
         // Encuadre de la vista previa: primer plano (cabeza y hombros)
         snapViewer.playerObject.position.y -= 8;
@@ -271,12 +359,12 @@
         // Deshace el corrimiento para que la próxima skin arranque centrada
         snapViewer.playerObject.position.y += 8;
         done(url);
-      }, function () { done(null); });
+      }).catch(function () { done(null); });
     }
     function freeSnaps() { if (snapViewer) { try { snapViewer.dispose(); } catch (e) {} snapViewer = null; } }
 
     // Visor grande
-    function makeBig(canvas, box, src) {
+    function makeBig(canvas, box, src, cape) {
       var v = new skinview3d.SkinViewer({ canvas: canvas, width: box.clientWidth || 600, height: box.clientHeight || 600, pixelRatio: dpr(1.5) });
       v.renderPaused = true;
       v.fov = 40; v.zoom = 0.85;
@@ -296,7 +384,10 @@
       if (ro) ro.observe(box);
       var onVis = function () { sync(); };
       document.addEventListener('visibilitychange', onVis);
-      Promise.resolve(v.loadSkin(src)).then(function () { poseIdle(v); v.render(); });
+      v._back = !!cape;
+      Promise.resolve(v.loadSkin(src)).then(function () {
+        if (cape) return v.loadCape(cape, { backEquipment: 'cape' });
+      }).then(function () { poseIdle(v); v.render(); }).catch(function () { v.render(); });
       return { v: v, sync: sync, dispose: function () {
         document.removeEventListener('visibilitychange', onVis);
         if (ro) ro.disconnect();
@@ -304,7 +395,9 @@
       } };
     }
 
-    var hasSkins = items.some(function (t) { return t.categoria === 'Skins' && t.skin; });
+    var hasSkins = items.some(function (t) { return (t.categoria === 'Skins' && t.skin) || (t.categoria === 'Capas' && t.capa); });
+    // Skin con la que se muestran las capas (se elige en Portafolio Manager)
+    var CAPE_SKIN = S.capaSkin || ((items.filter(function (t) { return t.categoria === 'Skins' && t.skin; })[0] || {}).skin) || '';
     var has3d = false;
     var ready3d = hasSkins ? load3d().then(function (ok) { has3d = ok; return ok; }) : Promise.resolve(false);
 
@@ -396,6 +489,16 @@
               cardEl.classList.remove('is-loading');
             });
           })(card.querySelector('img'), card, t);
+        } else if (t.categoria === 'Capas' && t.capa) {
+          card.classList.add('pfi--3d', 'pfi--cape', 'is-loading');
+          card.querySelector('.pfi-img').insertAdjacentHTML('beforeend', '<span class="mono pfi-3d">3D</span>');
+          (function (img, cardEl, item) {
+            ready3d.then(function (ok) { return ok && CAPE_SKIN ? snapshot(CAPE_SKIN, item.capa) : null; }).then(function (url) {
+              if (url) { img.src = url; }
+              else { img.src = item.imagen || item.capa; cardEl.classList.add('pfi--flat'); }
+              cardEl.classList.remove('is-loading');
+            });
+          })(card.querySelector('img'), card, t);
         } else {
           card.querySelector('img').src = t.imagen || t.skin;
         }
@@ -462,6 +565,17 @@
       lbViewer.sync();
     }
     lbUi.querySelectorAll('[data-anim]').forEach(function (b) { b.addEventListener('click', function () { setAnim(b.dataset.anim); }); });
+    // Capas: verla como capa o como élitros
+    var lbCape = q('[data-lb-cape]');
+    lbCape.querySelectorAll('[data-cape-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = visibles[lbIdx];
+        if (!lbViewer || !t || !t.capa) return;
+        var mode = b.dataset.capeMode, V = lbViewer.v;
+        lbCape.querySelectorAll('[data-cape-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        Promise.resolve(V.loadCape(skinSrc(t.capa), { backEquipment: mode === 'elytra' ? 'elytra' : 'cape' })).then(function () { V.render(); });
+      });
+    });
     var spinBtn = lbUi.querySelector('[data-spin]');
     spinBtn.addEventListener('click', function () {
       if (!lbViewer) return;
@@ -491,7 +605,7 @@
         var l = document.createElement('span'); l.className = 'mono'; l.textContent = label;
         r.appendChild(l); r.appendChild(node); meta.appendChild(r);
       }
-      if (t.persona) { var n = document.createElement('span'); n.className = 'lb-info-val'; n.textContent = t.persona; row('Persona', n); }
+      if (t.persona) { var n = document.createElement('span'); n.className = 'lb-info-val'; n.textContent = t.persona; row(t.categoria === 'Capas' ? 'Para' : 'Persona', n); }
       var vl = skinList(t);
       if (vl) { var vv = document.createElement('span'); vv.className = 'lb-info-val'; vv.textContent = vl.length + ' variantes'; row('Variantes', vv); }
       var fl = fechaLinda(t);
@@ -516,13 +630,16 @@
       disposeLb();
       lbDl = null;
       renderVars(t);
-      var sk = t.categoria === 'Skins' && t.skin && has3d;
+      var isCape = t.categoria === 'Capas' && !!t.capa;
+      var sk = ((t.categoria === 'Skins' && t.skin) || (isCape && CAPE_SKIN)) && has3d;
       lbImg.hidden = sk; lbCanvas.hidden = !sk; lbUi.hidden = !sk;
+      lbCape.hidden = !(sk && isCape);
+      lbCape.querySelectorAll('[data-cape-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.capeMode === 'cape')); });
       if (sk) {
         var media = lbCanvas.parentNode;
         media.classList.add('lb-media--3d');
         requestAnimationFrame(function () {
-          lbViewer = makeBig(lbCanvas, media, skinSrc(t.skin));
+          lbViewer = isCape ? makeBig(lbCanvas, media, skinSrc(CAPE_SKIN), skinSrc(t.capa)) : makeBig(lbCanvas, media, skinSrc(t.skin));
           lbUi.querySelectorAll('[data-anim]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.anim === 'idle')); });
           spinBtn.setAttribute('aria-pressed', 'false');
           lbViewer.v.controls.addEventListener('start', function () {
@@ -535,9 +652,9 @@
       } else {
         lbCanvas.parentNode.classList.remove('lb-media--3d');
       }
-      q('[data-lb-img]').src = t.imagen || t.skin || '';
+      q('[data-lb-img]').src = t.imagen || t.skin || t.capa || '';
       q('[data-lb-img]').alt = t.titulo;
-      q('[data-lb-img]').classList.toggle('pixel', t.categoria === 'Skins');
+      q('[data-lb-img]').classList.toggle('pixel', t.categoria === 'Skins' || isCape);
       // Mods y RP: el panel muestra solo la información, sin foto
       var infoOnly = t.categoria === 'Mods' || t.categoria === 'RP';
       q('[data-lb-img]').parentNode.hidden = infoOnly;
@@ -567,7 +684,7 @@
         }
         row.appendChild(wrap); meta.appendChild(row);
       }
-      if (t.categoria === 'Skins') skinInfo(t, meta);
+      if (t.categoria === 'Skins' || isCape) skinInfo(t, meta);
       if (t.estado) metaRow('Estado', [t.estado], 'pfm-tag--warn');
       metaRow('Loaders', t.loaders, 'pfm-tag--l');
       metaRow('Versiones', t.versiones);
@@ -581,9 +698,10 @@
       if (t.modrinth) platBtn(t.modrinth, 'Modrinth', 'modrinth', 'plat-btn--mr');
       if (t.curseforge) platBtn(t.curseforge, 'CurseForge', 'curseforge', 'plat-btn--cf');
       if (t.descarga) {
-        var a1 = document.createElement('a'); a1.className = 'btn btn--main' + (t.categoria === 'Skins' ? ' btn--wide' : ''); a1.href = t.descarga; a1.target = '_blank'; a1.rel = 'noopener'; a1.setAttribute('download', '');
-        a1.innerHTML = t.categoria === 'Skins'
-          ? '<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 9l6 6 6-6M4 21h16"/></svg>Descargar skin</span>'
+        var wide = t.categoria === 'Skins' || isCape;
+        var a1 = document.createElement('a'); a1.className = 'btn btn--main' + (wide ? ' btn--wide' : ''); a1.href = t.descarga; a1.target = '_blank'; a1.rel = 'noopener'; a1.setAttribute('download', '');
+        a1.innerHTML = wide
+          ? '<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 9l6 6 6-6M4 21h16"/></svg>' + (isCape ? 'Descargar capa' : 'Descargar skin') + '</span>'
           : '<span>Descargar</span>';
         acts.appendChild(a1);
         if (t.categoria === 'Skins') lbDl = a1;
@@ -721,4 +839,23 @@
       }
     });
   }
+  // Imágenes: aparecen con un fundido cuando terminan de cargar (también las que se cargan después)
+  var FADE = '.pfi-img img, .gimg img, .app-logo, .wtile--img img, .pfm-logo, .xp-logo img';
+  function fadeIn(img) {
+    if (img.__fade) return; img.__fade = true;
+    var show = function () { img.classList.add('is-in'); };
+    if (img.complete && img.naturalWidth) show();
+    img.addEventListener('load', show);
+    img.addEventListener('error', show);
+  }
+  all(FADE).forEach(fadeIn);
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      m.addedNodes.forEach(function (n) {
+        if (n.nodeType !== 1) return;
+        if (n.matches && n.matches(FADE)) fadeIn(n);
+        if (n.querySelectorAll) n.querySelectorAll(FADE).forEach(fadeIn);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
 })();

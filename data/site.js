@@ -20,7 +20,7 @@ window.SITE = {
     "Mods"
   ],
   "comisiones": {
-    "estado": "espera",
+    "estado": "abiertas",
     "nota": "",
     "servicios": [
       {
@@ -29,11 +29,11 @@ window.SITE = {
       },
       {
         "nombre": "Pixel art",
-        "disponible": false
+        "disponible": true
       },
       {
         "nombre": "Renders",
-        "disponible": false
+        "disponible": true
       },
       {
         "nombre": "Mods",
@@ -111,6 +111,65 @@ window.SITE = {
       "url": ""
     }
   ],
+  "experiencia": [
+    {
+      "nombre": "Elysis Creative",
+      "tipo": "Estudio de Minecraft",
+      "rol": "Co-CEO · Diseñador de pixel art",
+      "periodo": "2023 — 2026",
+      "detalle": "",
+      "logo": "assets/img/elysis.webp",
+      "url": "https://www.elysiscreative.com/"
+    },
+    {
+      "nombre": "Crown Studios",
+      "tipo": "Estudio de Minecraft",
+      "rol": "Diseñador de pixel art",
+      "periodo": "2026",
+      "detalle": "",
+      "logo": "assets/img/experiencia/crown-studios.webp",
+      "url": "https://x.com/ccrownstudios"
+    },
+    {
+      "nombre": "Minemu",
+      "tipo": "Servidor de Minecraft",
+      "rol": "Diseñador de pixel art",
+      "periodo": "2025",
+      "detalle": "",
+      "logo": "assets/img/experiencia/minemu.webp",
+      "url": "https://x.com/MinemuNetwork"
+    }
+  ],
+  "apps": [
+    {
+      "nombre": "DrageSound",
+      "logo": "assets/img/dragesound.webp",
+      "estado": "Próximamente",
+      "detalle": "Reproductor de música oscuro y minimalista. Tu biblioteca y YouTube Music, sin vueltas.",
+      "funciones": [
+        "Transiciones Corte, Suave y DJ",
+        "Jam: escuchá con amigos",
+        "Letras sincronizadas",
+        "Resumen del año"
+      ],
+      "sistema": "Windows 10/11",
+      "descarga": ""
+    },
+    {
+      "nombre": "Dragetube",
+      "logo": "assets/img/dragetube.webp",
+      "estado": "Próximamente",
+      "detalle": "Avatar PNGtuber que reacciona a tu voz, listo para OBS y Meld Studio.",
+      "funciones": [
+        "Fondo transparente, sin chroma",
+        "Lip-sync por vocales",
+        "Tu chat mueve al avatar",
+        "Liviano: el audio va en Rust"
+      ],
+      "sistema": "Windows 10/11",
+      "descarga": ""
+    }
+  ],
   "categorias": [
     {
       "nombre": "RP",
@@ -125,6 +184,10 @@ window.SITE = {
       "desc": "Personajes listos para usar"
     },
     {
+      "nombre": "Capas",
+      "desc": "Capas y élitros para tu personaje"
+    },
+    {
       "nombre": "Renders",
       "desc": "Escenas e imágenes"
     },
@@ -133,6 +196,7 @@ window.SITE = {
       "desc": "Modelos 3D para Minecraft"
     }
   ],
+  "capaSkin": "assets/skins/drift007_.png",
   "portafolio": [
     {
       "titulo": "Scythes Vanilla",
@@ -710,6 +774,43 @@ window.SITE = {
       "versiones": [],
       "modrinth": "",
       "curseforge": "https://www.curseforge.com/minecraft/texture-packs/rose-diamond"
+    },
+    {
+      "titulo": "Raiikhyn",
+      "categoria": "Skins",
+      "anio": 2026,
+      "persona": "Raiikhyn",
+      "fecha": "2026-12-11",
+      "redesPersona": [],
+      "skin": "assets/skins/raiikhyn_2026.png",
+      "destacado": false,
+      "descripcion": "",
+      "descarga": "",
+      "url": "",
+      "variantes": [
+        {
+          "nombre": "Raiikhyn",
+          "skin": "assets/skins/raiikhyn_raiikhyn_2026.png"
+        }
+      ]
+    },
+    {
+      "titulo": "Aki",
+      "categoria": "Skins",
+      "anio": 2026,
+      "persona": "akishirokami",
+      "fecha": "2026-11-26",
+      "redesPersona": [
+        {
+          "nombre": "Twitch",
+          "url": "https://www.twitch.tv/akishirokami"
+        }
+      ],
+      "skin": "assets/skins/aki_2026.png",
+      "destacado": false,
+      "descripcion": "",
+      "descarga": "assets/skins/aki_2026.png",
+      "url": ""
     },
     {
       "titulo": "Funky",

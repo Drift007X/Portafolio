@@ -119,6 +119,46 @@
     'Rediseña todas las interfaces al estilo Beecraft, con temática de abejas.': 'Redesigns every interface in the Beecraft style, with a bee theme.',
     'Cambia las texturas del diamante por versiones color rosa.': 'Swaps diamond textures for pink versions.',
 
+    // Experiencia
+    'Experiencia': 'Experience',
+    'Con quién trabajé': "Who I've worked with",
+    'Estudio de Minecraft': 'Minecraft studio',
+    'Estudio': 'Studio',
+    'Diseñador de pixel art': 'Pixel art designer',
+    'Servidor de Minecraft': 'Minecraft server',
+    'Creador de contenido': 'Content creator',
+
+    // Capas
+    'Capas': 'Capes',
+    'Capa': 'Cape',
+    'Élitros': 'Elytra',
+    'Para': 'For',
+    'Descargar capa': 'Download cape',
+    'Capas y élitros para tu personaje': 'Capes and elytra for your character',
+
+    // Apps
+    'Apps': 'Apps',
+    'Hechas por mí · llegan pronto': 'Made by me · coming soon',
+    'Próximamente': 'Coming soon',
+    'Descargar': 'Download',
+    'Aviso por mis redes cuando salga': "I'll announce it on my socials",
+    'Windows 10/11': 'Windows 10/11',
+    'Reproductor de música oscuro y minimalista. Tu biblioteca y YouTube Music, sin vueltas.': 'A dark, minimal music player. Your library and YouTube Music, no hassle.',
+    'Transiciones Corte, Suave y DJ': 'Cut, Smooth and DJ transitions',
+    'Jam: escuchá con amigos': 'Jam: listen with friends',
+    'Letras sincronizadas': 'Synced lyrics',
+    'Resumen del año': 'Year in review',
+    'Avatar PNGtuber que reacciona a tu voz, listo para OBS y Meld Studio.': 'A PNGtuber avatar that reacts to your voice, ready for OBS and Meld Studio.',
+    'Fondo transparente, sin chroma': 'Transparent background, no chroma key',
+    'Lip-sync por vocales': 'Vowel-based lip-sync',
+    'Tu chat mueve al avatar': 'Your chat moves the avatar',
+    'Liviano: el audio va en Rust': 'Lightweight: audio runs in Rust',
+    'Cuando salgan': 'When they launch',
+    'Se actualizan solas al abrirlas. Instalás una vez y listo.': 'They update themselves when opened. Install once and you are set.',
+    'Si Windows avisa «SmartScreen», tocá': 'If Windows shows «SmartScreen», click',
+    'Más información → Ejecutar igual': 'More info → Run anyway',
+    '¿Algo falla? Escribime por Discord y lo vemos.': 'Something broken? Message me on Discord and we will sort it out.',
+
     // Contacto
     'Comisiones': 'Commissions',
     'Abiertas': 'Open',
