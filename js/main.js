@@ -398,6 +398,10 @@
     var hasSkins = items.some(function (t) { return (t.categoria === 'Skins' && t.skin) || (t.categoria === 'Capas' && t.capa); });
     // Skin con la que se muestran las capas (se elige en Portafolio Manager)
     var CAPE_SKIN = S.capaSkin || ((items.filter(function (t) { return t.categoria === 'Skins' && t.skin; })[0] || {}).skin) || '';
+    // Cada capa puede tener su propia skin; si no tiene (o esa skin ya no está), usa la predeterminada
+    var SKIN_SET = {};
+    items.forEach(function (t) { if (t.categoria === 'Skins' && t.skin) { SKIN_SET[t.skin] = 1; (t.variantes || []).forEach(function (v) { if (v.skin) SKIN_SET[v.skin] = 1; }); } });
+    function capeSkinOf(t) { return t.skin && SKIN_SET[t.skin] ? t.skin : CAPE_SKIN; }
     var has3d = false;
     var ready3d = hasSkins ? load3d().then(function (ok) { has3d = ok; return ok; }) : Promise.resolve(false);
 
@@ -493,7 +497,7 @@
           card.classList.add('pfi--3d', 'pfi--cape', 'is-loading');
           card.querySelector('.pfi-img').insertAdjacentHTML('beforeend', '<span class="mono pfi-3d">3D</span>');
           (function (img, cardEl, item) {
-            ready3d.then(function (ok) { return ok && CAPE_SKIN ? snapshot(CAPE_SKIN, item.capa) : null; }).then(function (url) {
+            ready3d.then(function (ok) { var sk = capeSkinOf(item); return ok && sk ? snapshot(sk, item.capa) : null; }).then(function (url) {
               if (url) { img.src = url; }
               else { img.src = item.imagen || item.capa; cardEl.classList.add('pfi--flat'); }
               cardEl.classList.remove('is-loading');
@@ -631,7 +635,7 @@
       lbDl = null;
       renderVars(t);
       var isCape = t.categoria === 'Capas' && !!t.capa;
-      var sk = ((t.categoria === 'Skins' && t.skin) || (isCape && CAPE_SKIN)) && has3d;
+      var sk = ((t.categoria === 'Skins' && t.skin) || (isCape && capeSkinOf(t))) && has3d;
       lbImg.hidden = sk; lbCanvas.hidden = !sk; lbUi.hidden = !sk;
       lbCape.hidden = !(sk && isCape);
       lbCape.querySelectorAll('[data-cape-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.capeMode === 'cape')); });
@@ -639,7 +643,7 @@
         var media = lbCanvas.parentNode;
         media.classList.add('lb-media--3d');
         requestAnimationFrame(function () {
-          lbViewer = isCape ? makeBig(lbCanvas, media, skinSrc(CAPE_SKIN), skinSrc(t.capa)) : makeBig(lbCanvas, media, skinSrc(t.skin));
+          lbViewer = isCape ? makeBig(lbCanvas, media, skinSrc(capeSkinOf(t)), skinSrc(t.capa)) : makeBig(lbCanvas, media, skinSrc(t.skin));
           lbUi.querySelectorAll('[data-anim]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.anim === 'idle')); });
           spinBtn.setAttribute('aria-pressed', 'false');
           lbViewer.v.controls.addEventListener('start', function () {
@@ -652,7 +656,7 @@
       } else {
         lbCanvas.parentNode.classList.remove('lb-media--3d');
       }
-      q('[data-lb-img]').src = t.imagen || t.skin || t.capa || '';
+      q('[data-lb-img]').src = isCape ? (t.imagen || t.capa) : (t.imagen || t.skin || '');
       q('[data-lb-img]').alt = t.titulo;
       q('[data-lb-img]').classList.toggle('pixel', t.categoria === 'Skins' || isCape);
       // Mods y RP: el panel muestra solo la información, sin foto

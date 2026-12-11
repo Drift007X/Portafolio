@@ -200,7 +200,7 @@ window.SITE = {
       "desc": "Modelos 3D para Minecraft"
     }
   ],
-  "capaSkin": "assets/skins/antifungal-biosecurity-armor_2026.png",
+  "capaSkin": "assets/skins/drift007_.png",
   "portafolio": [
     {
       "titulo": "Scythes Vanilla",
@@ -2623,7 +2623,8 @@ window.SITE = {
       "capa": "assets/capas/tribal-cape_2026.png",
       "destacado": false,
       "descripcion": "",
-      "descarga": ""
+      "descarga": "",
+      "skin": "assets/skins/antifungal-biosecurity-armor_2026.png"
     },
     {
       "titulo": "Drift Cape",
