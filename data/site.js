@@ -200,7 +200,7 @@ window.SITE = {
       "desc": "Modelos 3D para Minecraft"
     }
   ],
-  "capaSkin": "assets/skins/drift007_.png",
+  "capaSkin": "assets/skins/antifungal-biosecurity-armor_2026.png",
   "portafolio": [
     {
       "titulo": "Scythes Vanilla",
@@ -1298,6 +1298,19 @@ window.SITE = {
           "skin": "assets/skins/elcolorado_whiter-storm_2026.png"
         }
       ]
+    },
+    {
+      "titulo": "Antifungal Biosecurity Armor",
+      "categoria": "Skins",
+      "anio": 2026,
+      "persona": "Fungivora",
+      "fecha": "",
+      "redesPersona": [],
+      "skin": "assets/skins/antifungal-biosecurity-armor_2026.png",
+      "destacado": false,
+      "descripcion": "",
+      "descarga": "",
+      "url": ""
     },
     {
       "titulo": "R.A.I.N",
@@ -2600,6 +2613,17 @@ window.SITE = {
       "descripcion": "",
       "descarga": "",
       "url": ""
+    },
+    {
+      "titulo": "Tribal Cape",
+      "categoria": "Capas",
+      "anio": 2026,
+      "persona": "Fungivora",
+      "fecha": "",
+      "capa": "assets/capas/tribal-cape_2026.png",
+      "destacado": false,
+      "descripcion": "",
+      "descarga": ""
     },
     {
       "titulo": "Drift Cape",
