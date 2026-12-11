@@ -28,6 +28,10 @@ window.SITE = {
         "disponible": true
       },
       {
+        "nombre": "Capas de Minecraft",
+        "disponible": true
+      },
+      {
         "nombre": "Pixel art",
         "disponible": true
       },
@@ -2596,6 +2600,17 @@ window.SITE = {
       "descripcion": "",
       "descarga": "",
       "url": ""
+    },
+    {
+      "titulo": "Drift Cape",
+      "categoria": "Capas",
+      "anio": 2026,
+      "persona": "Drift007_",
+      "fecha": "2026-06-27",
+      "capa": "assets/capas/drift-cape_2026.png",
+      "destacado": false,
+      "descripcion": "",
+      "descarga": ""
     }
   ]
 };

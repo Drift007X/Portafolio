@@ -15,5 +15,6 @@ window.TRADUCCIONES = {
   "Uniforme": "Uniform",
   "Casual": "Casual",
   "Mascara": "Mask",
-  "Raiikhyn": "Raiikhyn"
+  "Raiikhyn": "Raiikhyn",
+  "Capas de Minecraft": "Minecraft Capes"
 };
