@@ -148,7 +148,9 @@ window.SITE = {
     {
       "nombre": "DrageSound",
       "logo": "assets/img/dragesound.webp",
-      "estado": "Próximamente",
+      "estado": "Disponible",
+      "pagina": "dragesound.html",
+      "repo": "DriftWebs/DrageSound-versiones",
       "detalle": "Reproductor de música oscuro y minimalista. Tu biblioteca y YouTube Music, sin vueltas.",
       "funciones": [
         "Transiciones Corte, Suave y DJ",
@@ -157,12 +159,14 @@ window.SITE = {
         "Resumen del año"
       ],
       "sistema": "Windows 10/11",
-      "descarga": ""
+      "descarga": "https://github.com/DriftWebs/DrageSound-versiones/releases/latest"
     },
     {
       "nombre": "Dragetube",
       "logo": "assets/img/dragetube.webp",
-      "estado": "Próximamente",
+      "estado": "Disponible",
+      "pagina": "dragetube.html",
+      "repo": "DriftWebs/Dragetube-versiones",
       "detalle": "Avatar PNGtuber que reacciona a tu voz, listo para OBS y Meld Studio.",
       "funciones": [
         "Fondo transparente, sin chroma",
@@ -171,7 +175,7 @@ window.SITE = {
         "Liviano: el audio va en Rust"
       ],
       "sistema": "Windows 10/11",
-      "descarga": ""
+      "descarga": "https://github.com/DriftWebs/Dragetube-versiones/releases/latest"
     }
   ],
   "categorias": [

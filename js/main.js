@@ -172,7 +172,9 @@
           '<p class="app-desc"></p>' +
           (feats ? '<ul class="app-feats">' + feats + '</ul>' : '') +
           '<div class="app-foot">' +
-            (listo
+            (a.pagina
+              ? '<a class="btn btn--main app-ver"><span>Ver app <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="mono app-dl" target="_blank" rel="noopener">Descargar directo</a>'
+              : listo
               ? '<a class="btn btn--main" target="_blank" rel="noopener"><span>Descargar <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg></span></a>'
               : '<button class="btn btn--off" type="button" disabled><span>Próximamente</span></button><span class="mono app-note">Aviso por mis redes cuando salga</span>') +
           '</div>' +
@@ -188,7 +190,8 @@
       card.querySelector('.app-desc').textContent = a.detalle || '';
       var lis = card.querySelectorAll('.app-feats li span');
       (a.funciones || []).forEach(function (f, j) { lis[j].textContent = f; });
-      if (listo) card.querySelector('.app-foot a').href = a.descarga;
+      if (a.pagina) { card.querySelector('.app-ver').href = a.pagina; card.querySelector('.app-dl').href = a.descarga || a.pagina; }
+      else if (listo) card.querySelector('.app-foot a').href = a.descarga;
       appsBox.appendChild(card);
     });
   }
@@ -628,6 +631,14 @@
         row('Redes', w);
       }
     }
+    function novedadesDe(t) {
+      var N = window.NOVEDADES || {};
+      for (var k in N) {
+        var p = N[k];
+        if (p && p.trabajo === t.titulo && (!p.categoria || p.categoria === t.categoria) && p.changelog) return k;
+      }
+      return null;
+    }
     function fillLb() {
       var t = visibles[lbIdx];
       if (!t) return;
@@ -701,6 +712,23 @@
       }
       if (t.modrinth) platBtn(t.modrinth, 'Modrinth', 'modrinth', 'plat-btn--mr');
       if (t.curseforge) platBtn(t.curseforge, 'CurseForge', 'curseforge', 'plat-btn--cf');
+      // Novedades: si el trabajo tiene registro de cambios en data/novedades.js
+      var nov = novedadesDe(t);
+      if (nov) {
+        var an = document.createElement('a'); an.className = 'btn plat-btn plat-btn--nov';
+        an.href = 'novedades.html?p=' + encodeURIComponent(nov);
+        an.innerHTML = '<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Novedades <b class="nov-ver notranslate" hidden></b></span>';
+        acts.appendChild(an);
+        // La última versión sale del changelog (si no carga, el botón queda sin número)
+        if (window.cargarChangelog) {
+          var lang = (window.I18N && window.I18N.get() === 'en') ? 'en' : 'es';
+          window.cargarChangelog(nov, lang).then(function (d) {
+            var b = an.querySelector('.nov-ver');
+            if (d && d.latest && b) { b.textContent = 'v' + d.latest; b.hidden = false; }
+          }).catch(function () {});
+        }
+      }
+      acts.classList.toggle('lb-actions--3', acts.children.length > 2);
       if (t.descarga) {
         var wide = t.categoria === 'Skins' || isCape;
         var a1 = document.createElement('a'); a1.className = 'btn btn--main' + (wide ? ' btn--wide' : ''); a1.href = t.descarga; a1.target = '_blank'; a1.rel = 'noopener'; a1.setAttribute('download', '');

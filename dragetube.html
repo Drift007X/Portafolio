@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragetube · Drift007_</title>
+  <meta name="description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
+  <meta name="theme-color" content="#4B7BEC">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Drift007_">
+  <meta property="og:title" content="Drift007_">
+  <meta property="og:description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
+  <meta property="og:url" content="https://drift007x.github.io/Portafolio/dragetube.html">
+  <meta property="og:image" content="https://drift007x.github.io/Portafolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Drift007_ · Designer · Argentina">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drift007_">
+  <meta name="twitter:description" content="Destiny is built by hand. I polish every detail until it looks like nothing else.">
+  <meta name="twitter:image" content="https://drift007x.github.io/Portafolio/assets/img/og.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin-600-normal.woff2" crossorigin>
+  <script>
+    // Si ya viste una página en esta visita, no se repite la animación de entrada
+    (function (h) {
+      try { if (sessionStorage.getItem('visto')) h.classList.add('vuelta'); else sessionStorage.setItem('visto', '1'); } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <!-- Espera a que el contenido esté armado antes de mostrar la página (sin parpadeo) -->
+  <link rel="expect" href="#listo" blocking="render">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar" data-topbar>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Ir al inicio">
+        <span class="brand-mark"><img class="brand-img" src="assets/img/perfil-sm.webp" alt="" width="40" height="40"></span>
+        <span class="dsp brand-name" data-nombre>Drift007_</span>
+        <span class="crumb dsp" aria-hidden="true"><span class="crumb-sep">/</span>Apps<span class="crumb-sep">/</span>Dragetube</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="links" aria-label="Secciones">
+        <a href="apps.html" class="tab tab--on" aria-current="page"><span>Apps</span></a>
+        <a href="portafolio.html" class="tab"><span>Portafolio</span></a>
+        <a href="contacto.html" class="btn btn--main btn--sm nav-cta"><span>Contacto</span></a>
+      </nav>
+    </div>
+    <div class="topbar-line" aria-hidden="true"></div>
+  </header>
+
+    <main class="page" id="contenido" data-release="DriftWebs/Dragetube-versiones">
+    <div class="work-stripes" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap">
+      <section class="ap-hero">
+        <div class="ap-txt">
+          <span class="mono e1"><span class="dot ap-dot">◆</span> <span data-rel-estado>Disponible</span> · <span data-rel-ver>v1.0.0</span><span data-rel-fecha></span></span>
+          <h1 class="dsp page-title e2">Dragetube</h1>
+          <p class="app-desc e3">Avatar PNGtuber que reacciona a tu voz, listo para OBS y Meld Studio.</p>
+          <div class="app-foot e3">
+            <a class="btn btn--main" data-rel-dl href="https://github.com/DriftWebs/Dragetube-versiones/releases/latest" rel="noopener"><span>Descargar para Windows <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg></span></a>
+            <span class="mono" data-rel-peso>.exe · Windows 10/11</span>
+          </div>
+        </div>
+        <div class="ap-media e2"><img src="assets/img/dragetube.webp" alt="Logo de Dragetube" width="220" height="220"></div>
+      </section>
+      <figure class="ap-shot e4"><img src="assets/img/dragetube-captura.webp" alt="Captura de Dragetube: editor de voz con el avatar en el centro" width="1920" height="1151" loading="lazy" onerror="this.parentNode.remove()"></figure>
+      <ul class="app-feats ap-feats e4">
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Fondo transparente, sin chroma</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Lip-sync por vocales</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Tu chat mueve al avatar</span></li>
+        <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Liviano: el audio va en Rust</span></li>
+      </ul>
+      <div class="ap-cols e4">
+        <section class="apps-info ap-box" aria-labelledby="ap-inst">
+          <h2 class="dsp apps-info-t" id="ap-inst">Instalar</h2>
+          <ol class="apps-steps ap-steps">
+            <li><span class="dsp apps-n apps-n--1">1</span><p>Abrí el instalador. Se instala solo, sin pasos.</p></li>
+            <li><span class="dsp apps-n apps-n--2">2</span><p>Si Windows avisa «SmartScreen», tocá <strong>Más información → Ejecutar igual</strong>.</p></li>
+            <li><span class="dsp apps-n apps-n--3">3</span><p>Se actualiza sola al abrirla. ¿Algo falla? Escribime por Discord.</p></li>
+          </ol>
+        </section>
+        <section class="apps-info ap-box" aria-labelledby="ap-nov">
+          <h2 class="dsp apps-info-t" id="ap-nov">Novedades <span data-rel-ver>v1.0.0</span></h2>
+          <div class="ap-notes" data-rel-notas><ul><li>Primera versión pública.</li></ul></div>
+          <div class="ap-more">
+            <a class="btn" data-rel-todo href="https://github.com/DriftWebs/Dragetube-versiones/releases" target="_blank" rel="noopener"><span>Ver todos los cambios <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <span class="mono" data-rel-mas></span>
+          </div>
+        </section>
+      </div>
+      <a class="mono ap-back" href="apps.html">← Volver a Apps</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="diamond" aria-hidden="true"></span>
+      <button class="mono copy" type="button" data-discord><span class="copy-in">Discord: <strong data-discord-user>Drift007_</strong> <span class="copy-hint">Copiar</span></span></button>
+      <span class="mono stamp" data-trayectoria>Desde 2022 — 2026</span>
+    </div>
+  </footer>
+
+  <script src="data/traducciones.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="data/site.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/release.js"></script>
+  <span id="listo" hidden></span>
+  <script type="speculationrules">
+  { "prerender": [{ "source": "list", "urls": ["index.html", "apps.html", "dragetube.html", "dragesound.html", "portafolio.html", "contacto.html"], "eagerness": "moderate" }] }
+  </script>
+</body>
+</html>

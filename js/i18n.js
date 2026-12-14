@@ -35,6 +35,10 @@
     'Foto de perfil de Drift007_': 'Drift007_ profile picture',
     'Sobre mí': 'About me',
 
+    // Novedades
+    'Novedades': 'Changelog',
+    '← Volver al portafolio': '← Back to portfolio',
+
     // Portada
     'Diseñador · Argentina': 'Designer · Argentina',
     'Creador · Argentina': 'Creator · Argentina',

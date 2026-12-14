@@ -1,0 +1,1602 @@
+{
+  "schema_version": 2,
+  "language": "es",
+  "mod": {
+    "name": "Scythes Vanilla",
+    "id": "scythes_vanilla"
+  },
+  "generated": "2026-12-14",
+  "latest": "1.6.1",
+  "versions": [
+    {
+      "version": "1.6.1",
+      "id": "1-6-1",
+      "date": null,
+      "release": {
+        "type": "small",
+        "name": "Versión menor"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3",
+            "1.21.11"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        },
+        {
+          "loader": "forge",
+          "name": "Forge",
+          "minecraft": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 y 1.21.11 · NeoForge 1.21.1 · Forge 1.20.1",
+      "summary": "Scythes Vanilla ahora tiene un archivo de configuración, donde puedes cambiar las estadísticas de las guadañas, activar o desactivar cada encantamiento y ajustar el botín, los mobs, los tratos y las recetas.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Se añadió un archivo de configuración: config/scythes_vanilla.json",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadió el comando /scythesvanilla reload",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-archivo-de-configuracion",
+              "title": "Archivo de configuración",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se crea solo la primera vez que inicias el juego, con los valores por defecto del mod",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las opciones nuevas de futuras actualizaciones se añaden solas, sin cambiar tus valores",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Si el archivo tiene un error, el mod mantiene los valores anteriores y no lo sobrescribe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Cada sección trae una explicación corta dentro del archivo",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-guadanas",
+              "title": "Guadañas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Cada guadaña se puede activar o desactivar",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Una guadaña desactivada pierde sus recetas y ya no aparece en el botín, en los tratos con aldeanos ni en los mobs",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Daño y velocidad de ataque, escritos como se ven en la descripción del objeto",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Durabilidad, alcance extra, daño de barrido y encantabilidad",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Guadaña pesada: la regla de las dos manos, la desactivación de escudos, cuánto dura y la durabilidad que gasta cada golpe",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-encantamientos",
+              "title": "Encantamientos",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Cada encantamiento se puede activar o desactivar",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Un encantamiento desactivado ya no aparece en la mesa de encantamientos, el botín, los tratos con aldeanos ni los libros encantados aleatorios",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Los objetos que ya lo tienen dejan de recibir su efecto",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Devorador de Almas",
+                  "text": "probabilidad de curar por nivel, corazones que cura y si solo cuentan los monstruos",
+                  "children": []
+                },
+                {
+                  "label": "Siembra de Almas",
+                  "text": "probabilidad de activarse, duración por nivel y reducción de daño",
+                  "children": []
+                },
+                {
+                  "label": "Eclipse Lunar",
+                  "text": "daño extra por nivel, y si funciona de noche, en la oscuridad, en el Nether y en el End",
+                  "children": []
+                },
+                {
+                  "label": "Paso del Segador",
+                  "text": "daño del dash por nivel, tiempo de recarga, fuerza y alcance del dash, y durabilidad que gasta",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Nueva opción de prioridad del escudo: si la desactivas, el clic derecho siempre hace el dash, aunque tengas un escudo en la otra mano",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Golpe sísmico",
+                  "text": "daño por nivel, bonificación máxima por altura, radio, tiempo de recarga y empuje",
+                  "children": []
+                },
+                {
+                  "label": "Marchitar",
+                  "text": "probabilidad por nivel y duración del Marchitamiento",
+                  "children": []
+                },
+                {
+                  "label": "Siega",
+                  "text": "radio de cosecha, y si funciona con clic derecho, al romper cultivos o con ambos",
+                  "children": []
+                },
+                {
+                  "label": "Maldición de la Parca",
+                  "text": "se puede desactivar",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-botin-mobs-tratos-y-recetas",
+              "title": "Botín, mobs, tratos y recetas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se puede cambiar cada probabilidad de botín del mod, o desactivar todo su botín",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Probabilidad de que los zombis, piglins, piglins brutos y esqueletos del Wither aparezcan con una guadaña, y probabilidad de que el zombi la suelte",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "El barrido de los mobs se puede desactivar y se puede cambiar su daño",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Cada trato con aldeanos se puede desactivar y se puede cambiar su precio en esmeraldas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se pueden desactivar la receta para duplicar la Mejora de guadaña, la receta de herrería de la Guadaña de Diamante y la receta con la Mejora de netherita para la Guadaña de Netherita",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-otras-opciones",
+              "title": "Otras opciones",
+              "items": [
+                {
+                  "label": null,
+                  "text": "El contador de almas se puede desactivar",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Almas necesarias para «Cien Almas»",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las partículas y los sonidos de los efectos del mod se pueden desactivar",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-comando-de-recarga",
+              "title": "Comando de recarga",
+              "items": [
+                {
+                  "label": null,
+                  "text": "/scythesvanilla reload vuelve a leer la configuración (solo operadores)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "La mayoría de las opciones se aplican al instante",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las recetas y el botín también necesitan /reload",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las estadísticas de las guadañas necesitan reiniciar el juego",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [
+            {
+              "label": null,
+              "text": "En NeoForge 1.21.1 no se puede cambiar cuánto dura la desactivación del escudo: ahí siempre son 5 segundos",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Forge 1.20.1 no tiene opciones de la Guadaña pesada, y sus opciones de botín usan los cofres a los que se movió el botín de las cámaras de desafío",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "technical-changes",
+          "title": "Cambios técnicos",
+          "items": [
+            {
+              "label": null,
+              "text": "Las recetas del mod usan la nueva condición de carga scythes_vanilla:config",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Marchitar ahora funciona desde el código en lugar de desde el JSON del encantamiento",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "id": "1-6-0",
+      "date": null,
+      "release": {
+        "type": "big",
+        "name": "Gran versión"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3",
+            "1.21.11"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        },
+        {
+          "loader": "forge",
+          "name": "Forge",
+          "minecraft": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 y 1.21.11 · NeoForge 1.21.1 · Forge 1.20.1",
+      "summary": "Scythes Vanilla ahora funciona en Forge 1.20.1 y Fabric 1.21.11, está traducido a 17 idiomas y añade los Diseños de guadaña, que cambian el aspecto de una guadaña sin cambiar sus estadísticas. Siega ahora también puede cosechar con clic derecho.",
+      "notes": [
+        "¡Feliz cosecha!"
+      ],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Se añadió soporte para Forge 1.20.1",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Fabric 1.21.11 vuelve a tener soporte",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadieron nueve idiomas nuevos",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadieron los Diseños de guadaña",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-forge-1-20-1",
+              "title": "Forge 1.20.1",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Nuevo port del mod para Minecraft 1.20.1 con Forge",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Incluye todas las guadañas excepto la Guadaña de Cobre y la Guadaña pesada, cuyos materiales no existen en 1.20.1",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los Diseños de guadaña no están disponibles en esta versión",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las cámaras de desafío no existen en 1.20.1, así que su botín se movió:",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Libro de Paso del Segador (I–III): cofres de las ciudades antiguas",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Guadaña de Hierro encantada: pasillos de las fortalezas",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Libro de Paso del Segador (II–III), Guadaña de Diamante encantada y Mejora de guadaña: salas del tesoro de los bastiones",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "new-features-fabric-1-21-11",
+              "title": "Fabric 1.21.11",
+              "items": [
+                {
+                  "label": null,
+                  "text": "La versión de Fabric 1.21.11 vuelve y está al día con las demás versiones",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Incluye todo lo de Fabric 26.3: la Guadaña pesada, la Mejora de guadaña, Golpe sísmico, Marchitar, Siega, Maldición de la Parca, el contador de almas y los 17 idiomas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los Diseños de guadaña no están disponibles en esta versión",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los campamentos abandonados no existen en 1.21.11, así que ahí la Guadaña de Cobre no aparece en cofres",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-idiomas",
+              "title": "Idiomas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadieron ruso (ru_ru), ucraniano (uk_ua), polaco (pl_pl), turco (tr_tr), chino simplificado (zh_cn), chino tradicional (zh_tw), japonés (ja_jp), coreano (ko_kr) y portugués europeo (pt_pt)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "El mod ahora está disponible en 17 idiomas",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-disenos-de-guadana",
+              "title": "Diseños de guadaña",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Los diseños cambian el aspecto de una guadaña, como los adornos de armadura: el daño, los encantamientos y las almas no cambian",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se aplican en una mesa de herrería: Diseño de guadaña + guadaña + el material del diseño",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "El Diseño de guadaña se consume",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Cada diseño elige a qué guadañas se puede aplicar",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Una afiladora quita el diseño",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "El mod base solo incluye el sistema; los diseños vienen en add-ons",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Si se quita el add-on de un diseño, la guadaña vuelve a verse normal",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los primeros diseños llegarán en el add-on Scythes Vanilla: Designs, que todavía está en desarrollo",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [],
+          "groups": [
+            {
+              "id": "changes-encantamientos",
+              "title": "Encantamientos",
+              "items": [
+                {
+                  "label": "Siega (I)",
+                  "text": "hacer clic derecho sobre un cultivo maduro ahora cosecha y replanta los cultivos maduros de alrededor (3×3)",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Romper el cultivo sigue funcionando como antes",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Hacer clic derecho sobre cualquier otra cosa sigue activando el dash de Paso del Segador",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "technical-changes",
+          "title": "Cambios técnicos",
+          "items": [
+            {
+              "label": null,
+              "text": "Los diseños de guadaña se guardan en el nuevo componente de objeto scythes_vanilla:skin",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Nuevo tipo de receta de herrería: scythes_vanilla:scythe_skin",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Forge 1.20.1: las almas se guardan en el NBT del objeto (ScythesVanillaSouls)",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Fabric 1.21.11: los tratos con aldeanos se añaden desde el código, porque esta versión no tiene tratos de aldeanos definidos por datos",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.8",
+      "id": "1-5-8",
+      "date": null,
+      "release": {
+        "type": "small",
+        "name": "Versión menor"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "Esta actualización añade seis idiomas, y la descripción de la Guadaña pesada ahora muestra que es a dos manos y que desactiva escudos.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Se añadieron seis idiomas nuevos",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadieron líneas nuevas a la descripción de la Guadaña pesada",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-idiomas",
+              "title": "Idiomas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadieron español de México (es_mx), portugués de Brasil (pt_br), francés (fr_fr), alemán (de_de) e italiano (it_it)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se añadió español de Argentina (es_ar)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Están traducidos todos los objetos, encantamientos, logros, descripciones y subtítulos",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los nombres de vanilla usan la traducción oficial de Minecraft de cada idioma",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-guadana-pesada",
+              "title": "Guadaña pesada",
+              "items": [
+                {
+                  "label": null,
+                  "text": "La descripción ahora muestra «A dos manos» y «Desactiva escudos»",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [
+            {
+              "label": null,
+              "text": "El español de España ahora trata al jugador de «tú» en lugar de «vos»; el texto anterior pasó al español de Argentina",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Errores corregidos",
+          "items": [
+            {
+              "label": null,
+              "text": "Español: la descripción del logro «Cosecha de Almas» decía «Soul Devourer» en lugar de «Devorador de Almas»",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.7",
+      "id": "1-5-7",
+      "date": null,
+      "release": {
+        "type": "big",
+        "name": "Gran versión"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "Esta actualización añade la plantilla de herrería Mejora de guadaña, la Guadaña pesada con su Golpe sísmico, tres encantamientos y un contador de almas en cada guadaña. También reequilibra Devorador de Almas y Siembra de Almas.",
+      "notes": [
+        "¡Feliz cosecha!"
+      ],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Se añadió la Mejora de guadaña",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadió la Guadaña pesada",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadió Golpe sísmico",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadieron los encantamientos Marchitar, Siega y Maldición de la Parca",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se añadió el contador de almas",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-mejora-de-guadana",
+              "title": "Mejora de guadaña",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Nueva plantilla de herrería para mejorar guadañas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Guadaña de Hierro + diamante → Guadaña de Diamante",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Guadaña de Diamante + lingote de netherita → Guadaña de Netherita",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "La plantilla vanilla Mejora de netherita también sirve",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Guadaña de Netherita + núcleo pesado → Guadaña pesada",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se puede duplicar en una mesa de trabajo como las plantillas vanilla, con 5 diamantes, 2 lingotes de hierro y 1 pizarra profunda labrada",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-guadana-pesada",
+              "title": "Guadaña pesada",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se fabrica en una mesa de herrería con una Guadaña de Netherita, un núcleo pesado y una Mejora de guadaña",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Hace 12,5 de daño de ataque, pero solo tiene 0,6 de velocidad de ataque",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Necesita las dos manos: cualquier objeto en la otra mano vuelve al inventario",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Desactiva escudos durante 5 segundos y gasta 2 de durabilidad por golpe, como un hacha",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-golpe-sismico",
+              "title": "Golpe sísmico",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Con Paso del Segador, la Guadaña pesada salta o cae en picada en lugar de hacer el dash",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Al aterrizar, una onda expansiva golpea y empuja a todo lo que está cerca",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Radio: 3,5 / 4 / 4,5 bloques, según el nivel de Paso del Segador",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Daño: 5 / 7 / 9, más hasta 10 extra según la altura de la caída",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Como el mazo, solo anula el daño por caída cuando la onda golpea algo",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Tiene 3 segundos de recarga",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Nunca te daña a ti, a tus aliados ni a tus mascotas",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-encantamientos",
+              "title": "Encantamientos",
+              "items": [
+                {
+                  "label": "Marchitar (I–II)",
+                  "text": "los golpes cuerpo a cuerpo tienen un 20% / 35% de probabilidad de aplicar Marchitamiento durante 3 a 5 segundos",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Incompatible con Aspecto ígneo",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Siega (I)",
+                  "text": "romper un cultivo maduro también cosecha los cultivos maduros de alrededor (3×3) y los replanta",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Funciona con Fortuna",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Agáchate para romper un solo cultivo",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Encantamiento de tesoro: no aparece en la mesa de encantamientos",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Maldición de la Parca",
+                  "text": "mientras tienes la guadaña en la mano, no regeneras vida con la comida",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Solo aparece en guadañas de cofres",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "new-features-contador-de-almas",
+              "title": "Contador de almas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Cada guadaña muestra en su descripción cuántas almas cosechó",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Al combinar dos guadañas en un yunque o una afiladora se suman sus almas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las almas se conservan al mejorar una guadaña en una mesa de herrería",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-otras-novedades",
+              "title": "Otras novedades",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Las guadañas con Eclipse Lunar muestran en su descripción si la bonificación está activa en ese momento",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las guadañas de hierro y de oro se funden en pepitas en un horno o un alto horno (también la de cobre, en 26.3)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "La Guadaña de Madera sirve como combustible",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Las guadañas también aparecen en la pestaña Combate del modo creativo, justo después de la espada de netherita",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-logros",
+              "title": "Logros",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadió «Cien Almas», por cosechar 100 almas con una guadaña",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-botin",
+              "title": "Botín",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Mejora de guadaña: 10% en mazmorras, minas abandonadas, templos del desierto y de la selva, fortalezas, mansiones del bosque, armeros de aldea y tesoros enterrados",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Mejora de guadaña: 5% en puestos de saqueadores, naufragios, ruinas oceánicas grandes, iglús, portales en ruinas y herreros y armeros de armaduras de aldea",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Bóvedas ominosas: Mejora de guadaña, Guadaña de Diamante encantada y libro de Paso del Segador (II–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Cofres de las ciudades del End: Guadaña de Diamante encantada",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Tesoros enterrados: Guadaña de Hierro",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Casas de aldea: libro de Siega (5%)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-tratos",
+              "title": "Tratos",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Los armeros novatos venden una Guadaña de Hierro por 3 esmeraldas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los granjeros oficiales venden una Guadaña de Hierro con Siega por 12 esmeraldas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los armeros expertos venden la Mejora de guadaña por 16 esmeraldas",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [],
+          "groups": [
+            {
+              "id": "changes-paso-del-segador",
+              "title": "Paso del Segador",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Solo funciona con la guadaña en la mano principal",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Ya no se activa montando, volando con élitros ni en el agua",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Con un escudo en la otra mano, el clic derecho bloquea como siempre, y agacharse + clic derecho hace el dash",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se recarga en 1,5 segundos en todos los niveles; los niveles más altos solo hacen más daño",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-encantamientos-de-almas",
+              "title": "Encantamientos de almas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Devorador de Almas ahora solo cura al matar un monstruo, con un 40% / 60% / 80% de probabilidad",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Siembra de Almas ahora se activa el 30% / 50% / 70% de las veces",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "En la mesa de encantamientos, Devorador de Almas y Siembra de Almas aparecen tan seguido como Filo, y Eclipse Lunar y Marchitar tan seguido como Golpeo",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-mobs",
+              "title": "Mobs",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Los esqueletos del Wither con una Guadaña de Netherita ahora son mucho más raros, más o menos como un zombi con armadura de diamante",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-logros",
+              "title": "Logros",
+              "items": [
+                {
+                  "label": null,
+                  "text": "«Coleccionista de Almas» ahora también pide la Guadaña pesada",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "technical-changes",
+          "title": "Cambios técnicos",
+          "items": [
+            {
+              "label": null,
+              "text": "Las guadañas ahora están en la etiqueta de objetos c:tools/melee_weapon, así que otros mods las reconocen como armas cuerpo a cuerpo",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Las almas se guardan en el nuevo componente de objeto scythes_vanilla:souls",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Nuevos encantamientos: scythes_vanilla:withering, scythes_vanilla:reaping, scythes_vanilla:reaper_curse",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Nuevo objeto: scythes_vanilla:scythe_upgrade",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Errores corregidos",
+          "items": [
+            {
+              "label": null,
+              "text": "Paso del Segador podía romper la guadaña; ya no se activa cuando le queda 1 de durabilidad",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Fabric 26.3: las guadañas no picaban como las espadas. Ahora cortan telarañas rápido, rompen el bambú al instante, gastan durabilidad al romper bloques y no pueden romper bloques en creativo",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.2",
+      "id": "1-5-2",
+      "date": null,
+      "release": {
+        "type": "fix",
+        "name": "Corrección"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "Las guadañas cortan plantas más rápido, los mobs con guadaña ahora hacen barrido y los piglins recogen la Guadaña de Oro.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Descripciones de los encantamientos en inglés y español, que muestran mods como Enchantment Descriptions",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Las guadañas cortan hojas, cultivos, flores, hierba, helechos y enredaderas más rápido",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Los mobs con una guadaña ahora hacen barrido: sus golpes también dañan lo que está cerca de su objetivo",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "A los piglins les encanta la Guadaña de Oro: la recogen y la admiran",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-botin",
+              "title": "Botín",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Libros de Siembra de Almas en las mazmorras",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Libros de Eclipse Lunar en las bibliotecas de las fortalezas",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-logros",
+              "title": "Logros",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadieron «Eclipse Total», «Paso del Segador», «Trato Justo» y «Muerte de Netherita»",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [
+            {
+              "label": null,
+              "text": "Devorador de Almas y Siembra de Almas ahora tienen sus propias partículas y sonidos",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "«Coleccionista de Almas» ahora va después de «Muerte de Netherita» en el árbol de logros",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "id": "1-5-1",
+      "date": null,
+      "release": {
+        "type": "fix",
+        "name": "Corrección"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "Scythes Vanilla ahora está en NeoForge 1.21.1. Las guadañas también tienen su propio efecto de barrido, tratos con aldeanos y nuevos lugares de botín.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Port a NeoForge 1.21.1, sin la Guadaña de Cobre (las herramientas de cobre no existen en esa versión)",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Las guadañas tienen su propio efecto y sonido de barrido",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Matar a un no muerto con Eclipse Lunar crea un efecto de eclipse con su propio sonido",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Los piglins brutos pueden aparecer con una Guadaña de Oro",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-botin",
+              "title": "Botín",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Ciudades antiguas: Guadaña de Diamante con Devorador de Almas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Bastiones: Guadaña de Oro encantada",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Bóvedas de las cámaras de desafío: Guadaña de Hierro encantada",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Campamentos abandonados: Guadaña de Cobre (solo en 26.3)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-tratos",
+              "title": "Tratos",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Los armeros venden guadañas de hierro y de diamante encantadas",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [
+            {
+              "label": null,
+              "text": "Eclipse Lunar ahora siempre está activo en el Nether y en el End",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Eclipse Lunar ya no se puede combinar con Golpeo",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Las guadañas ya no pueden tener Filo arrasador",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Errores corregidos",
+          "items": [
+            {
+              "label": null,
+              "text": "Los libros de Devorador de Almas de las ciudades antiguas ahora salen en todos los niveles (I a III)",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Las recetas de las guadañas ahora se desbloquean al recoger su material",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "id": "1-5-0",
+      "date": null,
+      "release": {
+        "type": "big",
+        "name": "Gran versión"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3",
+            "1.21.11"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 y 1.21.11",
+      "summary": "Esta actualización rehace el combate, añade la Guadaña de Cobre y tres encantamientos, y reescribe el código del mod.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Se añadió la Guadaña de Cobre, con lo que hay 7 guadañas en total",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-encantamientos",
+              "title": "Encantamientos",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadió Siembra de Almas (I–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se añadió Eclipse Lunar (I–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Se añadió Paso del Segador (I–III)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-botin",
+              "title": "Botín",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Guadaña de Hierro en cofres del mundo normal",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Guadaña de Oro en cofres del Nether",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Devorador de Almas III en cofres de las ciudades antiguas",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Paso del Segador en las bóvedas de las cámaras de desafío",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-logros",
+              "title": "Logros",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadieron «El Primer Corte», «Cosecha de Almas» y «Coleccionista de Almas»",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Cambios",
+          "items": [],
+          "groups": [
+            {
+              "id": "changes-combate",
+              "title": "Combate",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Todas las guadañas ahora tienen 1,2 de velocidad de ataque y +1 de alcance de interacción con entidades",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Los ataques de barrido ahora funcionan como los de una espada",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "El daño de barrido aumenta según el nivel del material",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-encantamientos",
+              "title": "Encantamientos",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se actualizó Devorador de Almas (I–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Nuevas formas de conseguir algunos encantamientos en el botín del mundo",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "technical-changes",
+          "title": "Cambios técnicos",
+          "items": [
+            {
+              "label": null,
+              "text": "El código del mod se reescribió para facilitar las próximas actualizaciones",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Se mejoraron la estabilidad y el rendimiento en general",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Errores corregidos",
+          "items": [
+            {
+              "label": null,
+              "text": "Se corrigieron muchos errores de los encantamientos",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "id": "1-0-0",
+      "date": null,
+      "release": {
+        "type": "release",
+        "name": "Lanzamiento"
+      },
+      "platforms": [
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "NeoForge 1.21.1",
+      "summary": "El primer lanzamiento de Scythes Vanilla: un nuevo tipo de arma con su propio encantamiento.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "Novedades",
+          "items": [
+            {
+              "label": null,
+              "text": "Se añadieron las guadañas, un nuevo tipo de arma, en todos los materiales vanilla: madera, piedra, hierro, oro, diamante y netherita",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-encantamientos",
+              "title": "Encantamientos",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Se añadió Devorador de Almas (I–III)",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Recupera vida al matar mobs o jugadores",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "La curación aumenta con el nivel (1 corazón en el nivel I)",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Solo se consigue en la mesa de encantamientos",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "new-features-idiomas",
+              "title": "Idiomas",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Inglés (en_us) y español (es_es)",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

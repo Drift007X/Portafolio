@@ -1,0 +1,1602 @@
+{
+  "schema_version": 2,
+  "language": "en",
+  "mod": {
+    "name": "Scythes Vanilla",
+    "id": "scythes_vanilla"
+  },
+  "generated": "2026-12-14",
+  "latest": "1.6.1",
+  "versions": [
+    {
+      "version": "1.6.1",
+      "id": "1-6-1",
+      "date": null,
+      "release": {
+        "type": "small",
+        "name": "Small Release"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3",
+            "1.21.11"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        },
+        {
+          "loader": "forge",
+          "name": "Forge",
+          "minecraft": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 and 1.21.11 · NeoForge 1.21.1 · Forge 1.20.1",
+      "summary": "Scythes Vanilla now has a config file, where you can change scythe stats, turn each enchantment on or off and adjust loot, mobs, trades and recipes.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Added a config file: config/scythes_vanilla.json",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added the /scythesvanilla reload command",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-config-file",
+              "title": "Config File",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Created automatically the first time the game starts, with the mod's default values",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "New options added in future updates are filled in automatically, without changing your values",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "If the file has an error, the mod keeps the previous values and doesn't overwrite it",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Each section includes a short explanation inside the file",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-scythes",
+              "title": "Scythes",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Each scythe can be turned on or off",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "A disabled scythe loses its recipes and no longer appears in loot, villager trades or on mobs",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Attack damage and attack speed, written as shown in the tooltip",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Durability, extra reach, sweep damage and enchantability",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Heavy Scythe: two-handed rule, disabling shields, shield disable time and durability used per hit",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-enchantments",
+              "title": "Enchantments",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Each enchantment can be turned on or off",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "A disabled enchantment no longer appears in the Enchanting Table, loot, villager trades or random enchanted books",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Items that already have it get no effect",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Soul Devourer",
+                  "text": "heal chance per level, hearts healed and whether only monsters count",
+                  "children": []
+                },
+                {
+                  "label": "Grim Harvest",
+                  "text": "trigger chance, duration per level and damage reduction",
+                  "children": []
+                },
+                {
+                  "label": "Eclipse",
+                  "text": "bonus damage per level, and whether it works at night, in darkness, in the Nether and in the End",
+                  "children": []
+                },
+                {
+                  "label": "Reaper's Step",
+                  "text": "dash damage per level, cooldown, dash power and range, and durability used",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "New shield priority option: turn it off and right-click always dashes, even with a shield in the off-hand",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Seismic Slam",
+                  "text": "damage per level, maximum height bonus, radius, cooldown and knockback",
+                  "children": []
+                },
+                {
+                  "label": "Withering",
+                  "text": "chance per level and Wither duration",
+                  "children": []
+                },
+                {
+                  "label": "Reaping",
+                  "text": "harvest radius, and whether it works with right-click, when breaking crops, or both",
+                  "children": []
+                },
+                {
+                  "label": "Curse of the Reaper",
+                  "text": "can be turned off",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-loot-mobs-trading-and-recipes",
+              "title": "Loot, Mobs, Trading and Recipes",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Every loot chance from the mod can be changed, or all the mod's loot can be turned off",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Chance of Zombies, Piglins, Piglin Brutes and Wither Skeletons spawning with a scythe, and the Zombie drop chance",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Mob sweep can be turned off, and its damage changed",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Each villager trade can be turned off, and its price in Emeralds changed",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "The Scythe Upgrade duplication recipe, the Diamond Scythe smithing recipe and the Netherite Upgrade recipe for the Netherite Scythe can be turned off",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-other-options",
+              "title": "Other Options",
+              "items": [
+                {
+                  "label": null,
+                  "text": "The Soul Counter can be turned off",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Souls needed for \"A Hundred Souls\"",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "The mod's effect particles and sounds can be turned off",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-reload-command",
+              "title": "Reload Command",
+              "items": [
+                {
+                  "label": null,
+                  "text": "/scythesvanilla reload reads the config again (operators only)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Most options apply right away",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Recipes and loot also need /reload",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Scythe stats need a game restart",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "On NeoForge 1.21.1 the shield disable time can't be changed: it's always 5 seconds there",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Forge 1.20.1 has no Heavy Scythe options, and its loot options use the chests where the Trial Chamber loot was moved",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "technical-changes",
+          "title": "Technical Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "The mod's recipes use the new scythes_vanilla:config load condition",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Withering now works in code instead of in its enchantment JSON",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "id": "1-6-0",
+      "date": null,
+      "release": {
+        "type": "big",
+        "name": "Big Release"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3",
+            "1.21.11"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        },
+        {
+          "loader": "forge",
+          "name": "Forge",
+          "minecraft": [
+            "1.20.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 and 1.21.11 · NeoForge 1.21.1 · Forge 1.20.1",
+      "summary": "Scythes Vanilla now runs on Forge 1.20.1 and Fabric 1.21.11, is translated into 17 languages and adds Scythe Designs, which change how a scythe looks without changing its stats. Reaping can now also harvest with a right-click.",
+      "notes": [
+        "Happy reaping!"
+      ],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Added Forge 1.20.1 support",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Fabric 1.21.11 is supported again",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added nine new languages",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added Scythe Designs",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-forge-1-20-1",
+              "title": "Forge 1.20.1",
+              "items": [
+                {
+                  "label": null,
+                  "text": "New port of the mod for Minecraft 1.20.1 with Forge",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Includes every scythe except the Copper Scythe and the Heavy Scythe, whose materials don't exist in 1.20.1",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Scythe Designs are not available in this version",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Trial Chambers don't exist in 1.20.1, so their loot moved:",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Reaper's Step book (I–III): Ancient City chests",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Enchanted Iron Scythe: stronghold corridors",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Reaper's Step book (II–III), enchanted Diamond Scythe and Scythe Upgrade: bastion treasure rooms",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "new-features-fabric-1-21-11",
+              "title": "Fabric 1.21.11",
+              "items": [
+                {
+                  "label": null,
+                  "text": "The Fabric 1.21.11 version is back and up to date with the other versions",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Includes everything from Fabric 26.3: the Heavy Scythe, the Scythe Upgrade, Seismic Slam, Withering, Reaping, Curse of the Reaper, the Soul Counter and the 17 languages",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Scythe Designs are not available in this version",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Abandoned Camps don't exist in 1.21.11, so the Copper Scythe is not found in chests there",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-languages",
+              "title": "Languages",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added Russian (ru_ru), Ukrainian (uk_ua), Polish (pl_pl), Turkish (tr_tr), Simplified Chinese (zh_cn), Traditional Chinese (zh_tw), Japanese (ja_jp), Korean (ko_kr) and European Portuguese (pt_pt)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "The mod is now available in 17 languages",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-scythe-designs",
+              "title": "Scythe Designs",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Designs change how a scythe looks, like armor trims: damage, enchantments and souls stay the same",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Applied in a Smithing Table: Scythe Design + scythe + the design's material",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "The Scythe Design is consumed",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Each design chooses which scythes it can be applied to",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "A Grindstone removes the design",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "The base mod only includes the system; the designs themselves come from add-ons",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "If a design's add-on is removed, the scythe looks normal again",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "The first designs will come in the Scythes Vanilla: Designs add-on, which is still in development",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [],
+          "groups": [
+            {
+              "id": "changes-enchantments",
+              "title": "Enchantments",
+              "items": [
+                {
+                  "label": "Reaping (I)",
+                  "text": "right-clicking a fully grown crop now harvests and replants the grown crops around it (3×3)",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Breaking the crop still works as before",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Right-clicking anything else still triggers the Reaper's Step dash",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "technical-changes",
+          "title": "Technical Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "Scythe designs are stored in the new scythes_vanilla:skin item component",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "New smithing recipe type: scythes_vanilla:scythe_skin",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Forge 1.20.1: souls are stored in the item's NBT (ScythesVanillaSouls)",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Fabric 1.21.11: villager trades are added in code, since this version has no data-driven villager trades",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.8",
+      "id": "1-5-8",
+      "date": null,
+      "release": {
+        "type": "small",
+        "name": "Small Release"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "This update adds six languages, and the Heavy Scythe's tooltip now shows that it is two-handed and disables shields.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Added six new languages",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added new tooltip lines to the Heavy Scythe",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-languages",
+              "title": "Languages",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added Mexican Spanish (es_mx), Brazilian Portuguese (pt_br), French (fr_fr), German (de_de) and Italian (it_it)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Added Argentinian Spanish (es_ar)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Every item, enchantment, advancement, tooltip and subtitle is translated",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Vanilla names use each language's official Minecraft translation",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-heavy-scythe",
+              "title": "Heavy Scythe",
+              "items": [
+                {
+                  "label": null,
+                  "text": "The tooltip now shows \"Two-handed\" and \"Disables shields\"",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "Spanish (Spain) now addresses the player as \"tú\" instead of \"vos\"; the old text moved to Argentinian Spanish",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Fixed Bugs",
+          "items": [
+            {
+              "label": null,
+              "text": "Spanish: the \"Soul Harvest\" advancement description said \"Soul Devourer\" instead of \"Devorador de Almas\"",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.7",
+      "id": "1-5-7",
+      "date": null,
+      "release": {
+        "type": "big",
+        "name": "Big Release"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "This update adds the Scythe Upgrade smithing template, the Heavy Scythe with its Seismic Slam, three enchantments and a soul counter on every scythe. It also rebalances Soul Devourer and Grim Harvest.",
+      "notes": [
+        "Happy reaping!"
+      ],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Added the Scythe Upgrade",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added the Heavy Scythe",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added Seismic Slam",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added the Withering, Reaping and Curse of the Reaper enchantments",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Added the Soul Counter",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-scythe-upgrade",
+              "title": "Scythe Upgrade",
+              "items": [
+                {
+                  "label": null,
+                  "text": "New smithing template used to upgrade scythes",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Iron Scythe + Diamond → Diamond Scythe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Diamond Scythe + Netherite Ingot → Netherite Scythe",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "The vanilla Netherite Upgrade template also works",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Netherite Scythe + Heavy Core → Heavy Scythe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Can be duplicated in a Crafting Table like vanilla templates, using 5 Diamonds, 2 Iron Ingots and 1 Cobbled Deepslate",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-heavy-scythe",
+              "title": "Heavy Scythe",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Crafted in a Smithing Table from a Netherite Scythe, a Heavy Core and a Scythe Upgrade",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Deals 12.5 attack damage, but has only 0.6 attack speed",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Needs both hands: any item in the off-hand goes back to the inventory",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Disables shields for 5 seconds and uses 2 durability per hit, like an axe",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-seismic-slam",
+              "title": "Seismic Slam",
+              "items": [
+                {
+                  "label": null,
+                  "text": "With Reaper's Step, the Heavy Scythe leaps or dives instead of dashing",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "On landing, a shockwave hits and knocks back everything nearby",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Radius: 3.5 / 4 / 4.5 blocks, depending on the Reaper's Step level",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Damage: 5 / 7 / 9, plus up to 10 more depending on fall height",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": null,
+                  "text": "Like the Mace, it only cancels fall damage when the shockwave hits something",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Has a 3 second cooldown",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Never hurts you, your allies or your pets",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-enchantments",
+              "title": "Enchantments",
+              "items": [
+                {
+                  "label": "Withering (I–II)",
+                  "text": "melee hits have a 20% / 35% chance to inflict Wither for 3 to 5 seconds",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Incompatible with Fire Aspect",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Reaping (I)",
+                  "text": "breaking a fully grown crop also harvests the grown crops around it (3×3) and replants them",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Works with Fortune",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Sneak to break a single crop",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Treasure enchantment: it does not appear in the Enchanting Table",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "label": "Curse of the Reaper",
+                  "text": "while you hold the scythe, you don't regenerate health from food",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Only found on scythes in chests",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "new-features-soul-counter",
+              "title": "Soul Counter",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Each scythe shows in its tooltip how many souls it has reaped",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Combining two scythes in an Anvil or Grindstone adds up their souls",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Souls are kept when upgrading a scythe in a Smithing Table",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-other-additions",
+              "title": "Other Additions",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Scythes with Eclipse show in their tooltip whether the bonus is active right now",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Iron and Golden Scythes smelt into nuggets in a Furnace or Blast Furnace (Copper too, on 26.3)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "The Wooden Scythe works as furnace fuel",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Scythes also appear in the Combat creative tab, right after the Netherite Sword",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-advancements",
+              "title": "Advancements",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added \"A Hundred Souls\" for reaping 100 souls with a scythe",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-loot",
+              "title": "Loot",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Scythe Upgrade: 10% in dungeons, mineshafts, desert and jungle temples, strongholds, woodland mansions, village weaponsmiths and buried treasure",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Scythe Upgrade: 5% in pillager outposts, shipwrecks, big ocean ruins, igloos, ruined portals and village toolsmiths and armorers",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Ominous Vaults: Scythe Upgrade, enchanted Diamond Scythe and Reaper's Step book (II–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "End City chests: enchanted Diamond Scythe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Buried treasure: Iron Scythe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Village houses: Reaping book (5%)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-trading",
+              "title": "Trading",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Novice Weaponsmiths sell an Iron Scythe for 3 Emeralds",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Journeyman Farmers sell an Iron Scythe with Reaping for 12 Emeralds",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Expert Weaponsmiths sell the Scythe Upgrade for 16 Emeralds",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [],
+          "groups": [
+            {
+              "id": "changes-reaper-s-step",
+              "title": "Reaper's Step",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Only works with the scythe in the main hand",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "No longer activates while riding, flying with Elytra or in water",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "With a shield in the off-hand, right-click blocks as usual and sneak + right-click dashes",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Recharges in 1.5 seconds at every level; higher levels only deal more damage",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-soul-enchantments",
+              "title": "Soul Enchantments",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Soul Devourer now only heals when you kill a monster, with a 40% / 60% / 80% chance",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Grim Harvest now triggers 30% / 50% / 70% of the time",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "In the Enchanting Table, Soul Devourer and Grim Harvest appear as often as Sharpness, and Eclipse and Withering as often as Smite",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-mobs",
+              "title": "Mobs",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Wither Skeletons holding a Netherite Scythe are now much rarer, about as rare as a Zombie in diamond armor",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-advancements",
+              "title": "Advancements",
+              "items": [
+                {
+                  "label": null,
+                  "text": "\"Soul Collector\" now also requires the Heavy Scythe",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "technical-changes",
+          "title": "Technical Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "Scythes are now in the c:tools/melee_weapon item tag, so other mods recognize them as melee weapons",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Souls are stored in the new scythes_vanilla:souls item component",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "New enchantments: scythes_vanilla:withering, scythes_vanilla:reaping, scythes_vanilla:reaper_curse",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "New item: scythes_vanilla:scythe_upgrade",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Fixed Bugs",
+          "items": [
+            {
+              "label": null,
+              "text": "Reaper's Step could break the scythe; it no longer activates with 1 durability left",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Fabric 26.3: scythes didn't mine like swords. They now cut cobwebs fast, break bamboo instantly, use durability when breaking blocks and can't break blocks in Creative",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.2",
+      "id": "1-5-2",
+      "date": null,
+      "release": {
+        "type": "fix",
+        "name": "Release Fix"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "Scythes cut plants faster, mobs holding a scythe now sweep, and Piglins pick up the Golden Scythe.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Enchantment descriptions in English and Spanish, shown by mods like Enchantment Descriptions",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Scythes cut leaves, crops, flowers, grass, ferns and vines faster",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Mobs holding a scythe now sweep: their hits also damage what is near their target",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Piglins love the Golden Scythe: they pick it up and admire it",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-loot",
+              "title": "Loot",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Grim Harvest books in dungeons",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Eclipse books in stronghold libraries",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-advancements",
+              "title": "Advancements",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added \"Total Eclipse\", \"Reaper's Dash\", \"Fair Trade\" and \"Netherite Death\"",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "Soul Devourer and Grim Harvest now have their own particles and sounds",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "\"Soul Collector\" now comes after \"Netherite Death\" in the advancement tree",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "id": "1-5-1",
+      "date": null,
+      "release": {
+        "type": "fix",
+        "name": "Release Fix"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3"
+          ]
+        },
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 · NeoForge 1.21.1",
+      "summary": "Scythes Vanilla is now on NeoForge 1.21.1. Scythes also get their own sweep effect, villager trades and new loot locations.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "NeoForge 1.21.1 port, without the Copper Scythe (copper tools don't exist in that version)",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Scythes have their own sweep effect and sound",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Killing an undead with Eclipse creates an eclipse effect with its own sound",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Piglin Brutes can spawn with a Golden Scythe",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-loot",
+              "title": "Loot",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Ancient Cities: Diamond Scythe with Soul Devourer",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Bastions: enchanted Golden Scythe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Trial Chamber vaults: enchanted Iron Scythe",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Abandoned Camps: Copper Scythe (26.3 only)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-trading",
+              "title": "Trading",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Weaponsmiths sell enchanted Iron and Diamond Scythes",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "Eclipse is now always active in the Nether and the End",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Eclipse can no longer be combined with Smite",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Scythes can no longer get Sweeping Edge",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Fixed Bugs",
+          "items": [
+            {
+              "label": null,
+              "text": "Soul Devourer books in Ancient Cities now come in every level (I to III)",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Scythe recipes now unlock when you pick up their material",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "id": "1-5-0",
+      "date": null,
+      "release": {
+        "type": "big",
+        "name": "Big Release"
+      },
+      "platforms": [
+        {
+          "loader": "fabric",
+          "name": "Fabric",
+          "minecraft": [
+            "26.3",
+            "1.21.11"
+          ]
+        }
+      ],
+      "platforms_text": "Fabric 26.3 and 1.21.11",
+      "summary": "This update reworks combat, adds the Copper Scythe and three enchantments, and rewrites the mod's code.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Added the Copper Scythe, for a total of 7 scythes",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-enchantments",
+              "title": "Enchantments",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added Grim Harvest (I–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Added Eclipse (I–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Added Reaper's Step (I–III)",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-loot",
+              "title": "Loot",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Iron Scythe in Overworld chests",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Golden Scythe in Nether chests",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Soul Devourer III in Ancient City chests",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Reaper's Step in Trial Chamber vaults",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "new-features-advancements",
+              "title": "Advancements",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added \"The First Cut\", \"Soul Harvest\" and \"Soul Collector\"",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Changes",
+          "items": [],
+          "groups": [
+            {
+              "id": "changes-combat",
+              "title": "Combat",
+              "items": [
+                {
+                  "label": null,
+                  "text": "All scythes now have 1.2 attack speed and +1 entity interaction range",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Sweeping attacks now work like a sword's",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Sweeping damage increases with the material tier",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "changes-enchantments",
+              "title": "Enchantments",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Updated Soul Devourer (I–III)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "New ways to get some enchantments through world loot",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "technical-changes",
+          "title": "Technical Changes",
+          "items": [
+            {
+              "label": null,
+              "text": "The mod's code was rewritten to make future updates easier",
+              "children": []
+            },
+            {
+              "label": null,
+              "text": "Improved overall stability and performance",
+              "children": []
+            }
+          ],
+          "groups": []
+        },
+        {
+          "id": "fixed-bugs",
+          "title": "Fixed Bugs",
+          "items": [
+            {
+              "label": null,
+              "text": "Fixed many enchantment-related bugs",
+              "children": []
+            }
+          ],
+          "groups": []
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "id": "1-0-0",
+      "date": null,
+      "release": {
+        "type": "release",
+        "name": "Release"
+      },
+      "platforms": [
+        {
+          "loader": "neoforge",
+          "name": "NeoForge",
+          "minecraft": [
+            "1.21.1"
+          ]
+        }
+      ],
+      "platforms_text": "NeoForge 1.21.1",
+      "summary": "The first release of Scythes Vanilla: a new weapon type with its own enchantment.",
+      "notes": [],
+      "sections": [
+        {
+          "id": "new-features",
+          "title": "New Features",
+          "items": [
+            {
+              "label": null,
+              "text": "Added Scythes, a new weapon type, in every vanilla material: Wood, Stone, Iron, Gold, Diamond and Netherite",
+              "children": []
+            }
+          ],
+          "groups": [
+            {
+              "id": "new-features-enchantments",
+              "title": "Enchantments",
+              "items": [
+                {
+                  "label": null,
+                  "text": "Added Soul Devourer (I–III)",
+                  "children": [
+                    {
+                      "label": null,
+                      "text": "Restores health when killing mobs or players",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Healing scales with level (1 heart at level I)",
+                      "children": []
+                    },
+                    {
+                      "label": null,
+                      "text": "Only obtainable from the Enchanting Table",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "new-features-languages",
+              "title": "Languages",
+              "items": [
+                {
+                  "label": null,
+                  "text": "English (en_us) and Spanish (es_es)",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
