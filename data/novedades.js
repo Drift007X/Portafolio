@@ -30,7 +30,10 @@ window.NOVEDADES = {
     },
     "versiones": {
       "1.6.1": {
-        "banner": "assets/img/novedades/scythes-vanilla/1.6.1-banner.webp"
+        "banner": "assets/img/novedades/scythes-vanilla/1.6.1-banner-2.webp"
+      },
+      "1.6.0": {
+        "banner": "assets/img/novedades/scythes-vanilla/1.6.0-banner.webp"
       }
     }
   }
