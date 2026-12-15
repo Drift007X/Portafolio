@@ -277,69 +277,22 @@ window.cargarChangelog = (function () {
     });
     q('[data-pf-reset]').addEventListener('click', function () { setCat('Todo'); });
 
-    // ── Motor 3D de skins (optimizado) ──
-    //  · La librería se descarga solo si hay skins.
-    //  · Las vistas previas son imágenes: se dibujan una vez con un único
-    //    visor compartido y después se libera la GPU.
-    //  · El visor grande dibuja solo cuando algo cambia (al arrastrar o
-    //    acercar). Solo anima en continuo si elegís Caminar, Correr o Girar.
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var LIB = 'https://cdn.jsdelivr.net/npm/skinview3d@3/bundles/skinview3d.bundle.js';
-    var libPromise = null;
-    function load3d() {
-      if (window.skinview3d) return Promise.resolve(true);
-      if (!window.WebGLRenderingContext) return Promise.resolve(false);
-      if (!libPromise) libPromise = new Promise(function (res) {
-        var sc = document.createElement('script');
-        sc.src = LIB; sc.async = true;
-        sc.onload = function () { res(!!window.skinview3d); };
-        sc.onerror = function () { res(false); };
-        document.head.appendChild(sc);
-      });
-      return libPromise;
-    }
+    // ── Visor 3D de skins (js/skin3d.js, hecho a mano, sin librerías) ──
+    //  · Usa WebGL solo si la PC tiene aceleración de verdad; si no, Canvas 2D.
+    //  · Las vistas previas son imágenes fijas hechas con Canvas 2D (no usan
+    //    la placa) y se generan recién cuando la tarjeta se acerca a la pantalla.
+    //  · El visor grande anima a 30 cuadros como máximo y se pausa cuando
+    //    sale de la vista o la pestaña queda atrás.
     function skinSrc(p) { return (window.SKIN_DATA && window.SKIN_DATA[p]) || p; }
     function skinList(t) {
       var v = (t.variantes || []).filter(function (x) { return x && x.skin; });
-      return v.length ? [{ nombre: t.varianteBase || 'Original', skin: t.skin }].concat(v) : null;
-    }
-    function dpr(max) { return Math.min(window.devicePixelRatio || 1, max); }
-
-    function pose(v) {
-      var p = v.playerObject, k = p.skin;
-      var parts = [p, k, k.head, k.body, k.rightArm, k.leftArm, k.rightLeg, k.leftLeg];
-      // Guarda la posición original la primera vez y la restaura después
-      if (!v._base) v._base = parts.map(function (o) { return o.position.clone(); });
-      parts.forEach(function (o, i) { o.position.copy(v._base[i]); o.rotation.set(0, 0, 0); });
-      // Pose de presentación: girado mostrando el costado derecho,
-      // cabeza inclinada y el brazo derecho estirado hacia la cámara
-      p.rotation.y = 0.48;
-      k.head.rotation.set(0.06, 0.12, -0.2);
-      k.body.rotation.set(0, 0, -0.03);
-      k.rightArm.rotation.set(-1.0, 0.1, 0.12);
-      k.leftArm.rotation.set(0.22, 0, 0.1);
-      k.rightLeg.rotation.set(-0.28, 0, 0.02);
-      k.leftLeg.rotation.set(0.28, 0, -0.02);
+      return v.length ? [{ nombre: t.varianteBase || 'Original', skin: t.skin, rareza: t.rareza }].concat(v.map(function (x) {
+        return { nombre: x.nombre, skin: x.skin, rareza: x.rareza || t.rareza };
+      })) : null;
     }
 
-    // Pose "Quieto": parado derecho, girado mostrando el frente y el costado derecho
-    function poseIdle(v) {
-      var p = v.playerObject, k = p.skin;
-      var parts = [p, k, k.head, k.body, k.rightArm, k.leftArm, k.rightLeg, k.leftLeg];
-      if (!v._base) v._base = parts.map(function (o) { return o.position.clone(); });
-      parts.forEach(function (o, i) { o.position.copy(v._base[i]); o.rotation.set(0, 0, 0); });
-      // Con capa se muestra de espaldas (y un poco de costado)
-      p.rotation.y = v._back ? Math.PI - 0.5 : 0.5;
-    }
-
-    // Pose de la tarjeta: parado derecho, girado mostrando el frente y el costado izquierdo
-    function posePreview(v) {
-      poseIdle(v);
-      v.playerObject.rotation.y = -0.45;
-    }
-
-    // Vistas previas: un solo visor para todas, que se libera al terminar
-    var snapCache = {}, snapQueue = [], snapViewer = null, snapBusy = false, snapIdle = null;
+    // Vistas previas: de a una, dejando respirar a la página entre medio
+    var snapCache = {}, snapQueue = [], snapBusy = false;
     function snapshot(path, cape) {
       var key = path + (cape ? '|' + cape : '');
       if (snapCache[key]) return snapCache[key];
@@ -349,76 +302,27 @@ window.cargarChangelog = (function () {
     function runSnaps() {
       if (snapBusy || !snapQueue.length) return;
       snapBusy = true;
-      clearTimeout(snapIdle);
       var job = snapQueue.shift();
-      if (!snapViewer) {
-        var c = document.createElement('canvas');
-        snapViewer = new skinview3d.SkinViewer({ canvas: c, width: 420, height: 420, pixelRatio: dpr(2), preserveDrawingBuffer: true });
-        snapViewer.renderPaused = true;
-        snapViewer.fov = 50; snapViewer.zoom = 1.7;
-        snapViewer.animation = null; snapViewer.autoRotate = false;
-        snapViewer.controls.enabled = false;
-      }
-      var done = function (url) { job.res(url); snapBusy = false; if (snapQueue.length) runSnaps(); else snapIdle = setTimeout(freeSnaps, 1500); };
-      Promise.resolve(snapViewer.loadSkin(skinSrc(job.path))).then(function () {
-        if (job.cape) return snapViewer.loadCape(skinSrc(job.cape), { backEquipment: 'cape' });
-        snapViewer.resetCape();
-      }).then(function () {
-        snapViewer._base = null;
-        if (job.cape) {
-          // Capa: cuerpo entero, de espaldas
-          snapViewer._back = true;
-          poseIdle(snapViewer);
-          snapViewer.zoom = 0.8;
-          snapViewer.render();
-          var urlC = snapViewer.canvas.toDataURL('image/png');
-          snapViewer._back = false; snapViewer.zoom = 1.7;
-          snapViewer.resetCape();
-          done(urlC);
-          return;
-        }
-        posePreview(snapViewer);
-        // Encuadre de la vista previa: primer plano (cabeza y hombros)
-        snapViewer.playerObject.position.y -= 8;
-        snapViewer.render();
-        var url = snapViewer.canvas.toDataURL('image/png');
-        // Deshace el corrimiento para que la próxima skin arranque centrada
-        snapViewer.playerObject.position.y += 8;
-        done(url);
-      }).catch(function () { done(null); });
+      Skin3D.snapshot({ skin: skinSrc(job.path), cape: job.cape ? skinSrc(job.cape) : null, view: job.cape ? 'back' : 'portrait' }).then(function (url) {
+        job.res(url);
+        snapBusy = false;
+        if (snapQueue.length) setTimeout(runSnaps, 0);
+      });
     }
-    function freeSnaps() { if (snapViewer) { try { snapViewer.dispose(); } catch (e) {} snapViewer = null; } }
+    // La vista previa se arma recién cuando la tarjeta está por aparecer
+    var cardIO = window.IntersectionObserver ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cardIO.unobserve(e.target);
+        if (e.target._s3d) { e.target._s3d(); e.target._s3d = null; }
+      });
+    }, { rootMargin: '400px' }) : null;
+    function whenNear(el, fn) { if (cardIO) { el._s3d = fn; cardIO.observe(el); } else fn(); }
 
     // Visor grande
-    function makeBig(canvas, box, src, cape) {
-      var v = new skinview3d.SkinViewer({ canvas: canvas, width: box.clientWidth || 600, height: box.clientHeight || 600, pixelRatio: dpr(1.5) });
-      v.renderPaused = true;
-      v.fov = 40; v.zoom = 0.85;
-      v.animation = null; v.autoRotate = false;
-      v.controls.enablePan = false;
-      v.controls.enableDamping = false;
-      var idle = function () { return !v.animation && !v.autoRotate; };
-      var sync = function () {
-        var run = !idle() && !document.hidden;
-        v.renderPaused = !run;
-        if (!run) v.render();
-      };
-      v.controls.addEventListener('change', function () { if (idle()) v.render(); });
-      var ro = window.ResizeObserver ? new ResizeObserver(function () {
-        if (box.clientWidth && box.clientHeight) { v.setSize(box.clientWidth, box.clientHeight); if (idle()) v.render(); }
-      }) : null;
-      if (ro) ro.observe(box);
-      var onVis = function () { sync(); };
-      document.addEventListener('visibilitychange', onVis);
-      v._back = !!cape;
-      Promise.resolve(v.loadSkin(src)).then(function () {
-        if (cape) return v.loadCape(cape, { backEquipment: 'cape' });
-      }).then(function () { poseIdle(v); v.render(); }).catch(function () { v.render(); });
-      return { v: v, sync: sync, dispose: function () {
-        document.removeEventListener('visibilitychange', onVis);
-        if (ro) ro.disconnect();
-        try { v.dispose(); } catch (e) {}
-      } };
+    function makeBig(canvas, src, cape) {
+      var v = Skin3D.create(canvas, { skin: src, cape: cape, capeMode: 'cape', back: !!cape });
+      return { v: v, dispose: function () { v.dispose(); } };
     }
 
     var hasSkins = items.some(function (t) { return (t.categoria === 'Skins' && t.skin) || (t.categoria === 'Capas' && t.capa); });
@@ -428,8 +332,63 @@ window.cargarChangelog = (function () {
     var SKIN_SET = {};
     items.forEach(function (t) { if (t.categoria === 'Skins' && t.skin) { SKIN_SET[t.skin] = 1; (t.variantes || []).forEach(function (v) { if (v.skin) SKIN_SET[v.skin] = 1; }); } });
     function capeSkinOf(t) { return t.skin && SKIN_SET[t.skin] ? t.skin : CAPE_SKIN; }
-    var has3d = false;
-    var ready3d = hasSkins ? load3d().then(function (ok) { has3d = ok; return ok; }) : Promise.resolve(false);
+    var has3d = !!window.Skin3D;
+
+    // ── Tarjeta de skin / capa (variante A) ──
+    //  Imagen cuadrada con rareza arriba a la izquierda y año arriba a la derecha,
+    //  franja oscura con el nombre y el tipo de brazos, y fila de variantes.
+    //  Rarezas: campo "rareza" del trabajo (común, rara, épica, legendaria, mítica).
+    // Las rarezas se crean y editan en Portafolio Manager (site.js → rarezas: [{ id, nombre, color }])
+    function rarKey(v) { return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+    var RAREZAS = {};
+    ((S.rarezas && S.rarezas.length) ? S.rarezas : [
+      { id: 'comun', nombre: 'Común', color: '#8E929C' }, { id: 'rara', nombre: 'Rara', color: '#4FC3F7' }, { id: 'epica', nombre: 'Épica', color: '#A97BFF' },
+      { id: 'legendaria', nombre: 'Legendaria', color: '#FFC94D' }, { id: 'mitica', nombre: 'Mítica', color: '#FF5C7A' }
+    ]).forEach(function (r) { if (r && r.id) RAREZAS[rarKey(r.id)] = [r.nombre || r.id, /^#[0-9a-f]{3,8}$/i.test(r.color || '') ? r.color : '#8E929C']; });
+    function rarezaDe(t) { return RAREZAS[rarKey(t && t.rareza)] || null; }
+    function buildCardA(card, t, isCape) {
+      card.classList.add('pfi--a', 'pfi--3d', 'is-loading');
+      if (isCape) card.classList.add('pfi--cape');
+      card.innerHTML =
+        '<span class="pfa-img"><img alt="" loading="lazy"></span>' +
+        (t.anio ? '<span class="mono pfi-year"></span>' : '') +
+        '<span class="pfa-strip"><span class="dsp pfi-title pfa-title"></span><span class="mono pfa-chip" hidden></span></span>';
+      var r = rarezaDe(t);
+      if (r) {
+        card.style.setProperty('--rareza', r[1]);
+        card.classList.add('pfi--rara');
+        card.insertAdjacentHTML('afterbegin', '<span class="pfa-tag"><i aria-hidden="true"></i><span class="mono"></span></span>');
+        card.querySelector('.pfa-tag .mono').textContent = r[0];
+      }
+      // Las skins siempre llevan la fila (así todas las tarjetas de una fila miden lo mismo)
+      var list = isCape ? null : (skinList(t) || [{ skin: t.skin }]);
+      if (list) {
+        var row = document.createElement('span');
+        row.className = 'pfa-vars';
+        row.innerHTML = '<span class="mono"></span><span class="pfa-faces"></span>';
+        row.firstChild.textContent = list.length > 1 ? 'Variantes' : 'Versión única';
+        list.forEach(function (v, i) {
+          var cv = document.createElement('canvas');
+          cv.width = cv.height = 8; cv.setAttribute('aria-hidden', 'true');
+          if (i === 0) cv.className = 'on';
+          var rv = rarezaDe(v); if (rv) cv.style.setProperty('--r', rv[1]);
+          faceIcon(skinSrc(v.skin), cv);
+          row.lastChild.appendChild(cv);
+        });
+        card.appendChild(row);
+      }
+      var img = card.querySelector('img'), chip = card.querySelector('.pfa-chip');
+      if (isCape) { chip.textContent = 'Capa'; chip.hidden = false; }
+      else if (has3d) Skin3D.model(skinSrc(t.skin)).then(function (m) { if (m) { chip.textContent = m === 'slim' ? 'Slim' : 'Classic'; chip.hidden = false; } });
+      whenNear(card, function () {
+        var sk = isCape ? capeSkinOf(t) : t.skin;
+        (has3d && sk ? snapshot(sk, isCape ? t.capa : null) : Promise.resolve(null)).then(function (url) {
+          if (url) img.src = url;
+          else { img.src = t.imagen || (isCape ? t.capa : t.skin); card.classList.add('pfi--flat'); }
+          card.classList.remove('is-loading');
+        });
+      });
+    }
 
     var visibles = [], yearSel = 'all';
     function render() {
@@ -462,6 +421,7 @@ window.cargarChangelog = (function () {
       q('[data-pf-showing]').textContent = actual + (yearSel !== 'all' ? ' · ' + yearSel : '');
       q('[data-pf-count]').textContent = visibles.length + (visibles.length === 1 ? ' trabajo' : ' trabajos');
       q('[data-pf-reset]').hidden = actual === 'Todo';
+      if (cardIO) cardIO.disconnect();
       pfGrid.innerHTML = '';
       var groups = {}, curGrid = null;
       visibles.forEach(function (t, i) {
@@ -475,6 +435,8 @@ window.cargarChangelog = (function () {
           sec.querySelector('.pf-year-c').textContent = n + (n === 1 ? ' trabajo' : ' trabajos');
           pfGrid.appendChild(sec);
           groups[y] = sec.querySelector('.pf-grid');
+          // Skins y Capas: tarjetas de alto natural (imagen cuadrada + ficha)
+          if (actual === 'Skins' || actual === 'Capas') groups[y].classList.add('pf-grid--a');
         }
         curGrid = groups[y];
         var card = document.createElement('button');
@@ -506,33 +468,12 @@ window.cargarChangelog = (function () {
           var plat = over.querySelector('.pfm-plat');
           if (t.modrinth) plat.insertAdjacentHTML('beforeend', '<img src="assets/icons/modrinth.svg" alt="Modrinth">');
           if (t.curseforge) plat.insertAdjacentHTML('beforeend', '<img src="assets/icons/curseforge.svg" alt="CurseForge">');
-        } else if (isSkin) {
-          card.classList.add('pfi--3d', 'is-loading');
-          var box = card.querySelector('.pfi-img');
-          box.insertAdjacentHTML('beforeend', '<span class="mono pfi-3d">3D</span>');
-          var nv = skinList(t);
-          if (nv) box.insertAdjacentHTML('beforeend', '<span class="mono pfi-vars">' + nv.length + ' variantes</span>');
-          (function (img, cardEl, item) {
-            ready3d.then(function (ok) { return ok ? snapshot(item.skin) : null; }).then(function (url) {
-              if (url) { img.src = url; }
-              else { img.src = item.imagen || item.skin; cardEl.classList.add('pfi--flat'); }
-              cardEl.classList.remove('is-loading');
-            });
-          })(card.querySelector('img'), card, t);
-        } else if (t.categoria === 'Capas' && t.capa) {
-          card.classList.add('pfi--3d', 'pfi--cape', 'is-loading');
-          card.querySelector('.pfi-img').insertAdjacentHTML('beforeend', '<span class="mono pfi-3d">3D</span>');
-          (function (img, cardEl, item) {
-            ready3d.then(function (ok) { var sk = capeSkinOf(item); return ok && sk ? snapshot(sk, item.capa) : null; }).then(function (url) {
-              if (url) { img.src = url; }
-              else { img.src = item.imagen || item.capa; cardEl.classList.add('pfi--flat'); }
-              cardEl.classList.remove('is-loading');
-            });
-          })(card.querySelector('img'), card, t);
+        } else if (isSkin || (t.categoria === 'Capas' && t.capa)) {
+          buildCardA(card, t, !isSkin);
         } else {
           card.querySelector('img').src = t.imagen || t.skin;
         }
-        card.querySelector('.pfi-cat').textContent = t.categoria;
+        var catEl = card.querySelector('.pfi-cat'); if (catEl) catEl.textContent = t.categoria;
         card.querySelector('.pfi-title').textContent = t.titulo;
         if (t.anio) card.querySelector('.pfi-year').textContent = t.anio;
         card.addEventListener('click', function () { openLb(i); });
@@ -570,48 +511,74 @@ window.cargarChangelog = (function () {
       if (!list) return;
       list.forEach(function (v, i) {
         var b = document.createElement('button');
+        var name = v.nombre || ('Variante ' + i), rv = rarezaDe(v);
         b.type = 'button'; b.className = 'lb-var'; b.setAttribute('aria-pressed', String(i === 0));
+        b.setAttribute('aria-label', name + (rv ? ' · ' + rv[0] : '')); b.title = b.getAttribute('aria-label');
+        if (rv) b.style.setProperty('--r', rv[1]);
         b.innerHTML = '<canvas width="8" height="8" aria-hidden="true"></canvas><span></span>';
-        b.querySelector('span').textContent = v.nombre || ('Variante ' + i);
+        b.querySelector('span').textContent = name;
         faceIcon(skinSrc(v.skin), b.querySelector('canvas'));
         b.addEventListener('click', function () { pickVar(list, i); });
         lbVars.appendChild(b);
       });
+      var lbl = document.createElement('span'); lbl.className = 'mono lb-vars-lbl'; lbl.textContent = 'Var.';
+      lbVars.appendChild(lbl);
+    }
+    // Rareza en el visor: etiqueta del panel y tono del fondo de la skin
+    var lbInner = q('.lb-inner'), lbRar = q('[data-lb-rar]'), lbModel = null;
+    function setLbRareza(r) {
+      lbRar.hidden = !r;
+      lbInner.classList.toggle('lb-inner--rara', !!r);
+      if (r) { lbInner.style.setProperty('--rareza', r[1]); lbRar.querySelector('.mono').textContent = r[0]; }
+      else lbInner.style.removeProperty('--rareza');
+    }
+    function setLbModel(src) {
+      if (!lbModel || !window.Skin3D) return;
+      var el = lbModel;
+      Skin3D.model(src).then(function (m) { if (el !== lbModel) return; el.textContent = m === 'slim' ? 'Slim' : m === 'classic' ? 'Classic' : '—'; });
     }
     function pickVar(list, i) {
       var v = list[i];
       lbVars.querySelectorAll('.lb-var').forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
-      if (lbViewer) { var V = lbViewer.v; Promise.resolve(V.loadSkin(skinSrc(v.skin))).then(function () { V.render(); }); }
+      setLbRareza(rarezaDe(v));
+      setLbModel(skinSrc(v.skin));
+      if (lbViewer) lbViewer.v.loadSkin(skinSrc(v.skin));
       else lbImg.src = skinSrc(v.skin);
       if (lbDl) lbDl.href = v.skin;
     }
     function setAnim(name) {
       if (!lbViewer) return;
-      var V = lbViewer.v;
-      if (name === 'walk') V.animation = new skinview3d.WalkingAnimation();
-      else if (name === 'run') V.animation = new skinview3d.RunningAnimation();
-      else { V.animation = null; poseIdle(V); }
+      lbViewer.v.setPose(name);
       lbUi.querySelectorAll('[data-anim]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.anim === name)); });
-      lbViewer.sync();
     }
     lbUi.querySelectorAll('[data-anim]').forEach(function (b) { b.addEventListener('click', function () { setAnim(b.dataset.anim); }); });
+    // Gestos de una sola vez (saltar, saludar)
+    function clearGestures() { lbUi.querySelectorAll('[data-gesture]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); }
+    lbUi.querySelectorAll('[data-gesture]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!lbViewer) return;
+        clearGestures(); b.setAttribute('aria-pressed', 'true');
+        lbViewer.v.onGestureEnd = clearGestures;
+        lbViewer.v.gesture(b.dataset.gesture);
+      });
+    });
     // Capas: verla como capa o como élitros
     var lbCape = q('[data-lb-cape]');
     lbCape.querySelectorAll('[data-cape-mode]').forEach(function (b) {
       b.addEventListener('click', function () {
         var t = visibles[lbIdx];
         if (!lbViewer || !t || !t.capa) return;
-        var mode = b.dataset.capeMode, V = lbViewer.v;
+        var mode = b.dataset.capeMode;
         lbCape.querySelectorAll('[data-cape-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        Promise.resolve(V.loadCape(skinSrc(t.capa), { backEquipment: mode === 'elytra' ? 'elytra' : 'cape' })).then(function () { V.render(); });
+        lbViewer.v.setCapeMode(mode === 'elytra' ? 'elytra' : 'cape');
       });
     });
+    lbUi.querySelector('[data-reset]').addEventListener('click', function () { if (lbViewer) lbViewer.v.resetView(); });
     var spinBtn = lbUi.querySelector('[data-spin]');
     spinBtn.addEventListener('click', function () {
       if (!lbViewer) return;
-      lbViewer.v.autoRotate = !lbViewer.v.autoRotate;
-      spinBtn.setAttribute('aria-pressed', String(lbViewer.v.autoRotate));
-      lbViewer.sync();
+      lbViewer.v.setSpin(!lbViewer.v.isSpinning());
+      spinBtn.setAttribute('aria-pressed', String(lbViewer.v.isSpinning()));
     });
     var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     function fechaLinda(t) {
@@ -636,10 +603,12 @@ window.cargarChangelog = (function () {
         r.appendChild(l); r.appendChild(node); meta.appendChild(r);
       }
       if (t.persona) { var n = document.createElement('span'); n.className = 'lb-info-val'; n.textContent = t.persona; row(t.categoria === 'Capas' ? 'Para' : 'Persona', n); }
-      var vl = skinList(t);
-      if (vl) { var vv = document.createElement('span'); vv.className = 'lb-info-val'; vv.textContent = vl.length + ' variantes'; row('Variantes', vv); }
       var fl = fechaLinda(t);
       if (fl) { var d = document.createElement('span'); d.className = 'lb-info-val'; d.textContent = fl; row('Creación', d); }
+      if (t.categoria === 'Skins' && t.skin) {
+        var mv = document.createElement('span'); mv.className = 'mono lb-info-mono'; mv.textContent = '…';
+        row('Modelo', mv); lbModel = mv; setLbModel(skinSrc(t.skin));
+      }
       var redes = (t.redesPersona || []).filter(function (r) { return r && r.url; });
       if (redes.length) {
         var w = document.createElement('div'); w.className = 'lb-socials';
@@ -670,6 +639,9 @@ window.cargarChangelog = (function () {
       renderVars(t);
       var isCape = t.categoria === 'Capas' && !!t.capa;
       var sk = ((t.categoria === 'Skins' && t.skin) || (isCape && capeSkinOf(t))) && has3d;
+      lbModel = null;
+      lbInner.classList.toggle('lb-inner--skin', t.categoria === 'Skins' || isCape);
+      setLbRareza((t.categoria === 'Skins' || isCape) ? rarezaDe(t) : null);
       lbImg.hidden = sk; lbCanvas.hidden = !sk; lbUi.hidden = !sk;
       lbCape.hidden = !(sk && isCape);
       lbCape.querySelectorAll('[data-cape-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.capeMode === 'cape')); });
@@ -677,15 +649,19 @@ window.cargarChangelog = (function () {
         var media = lbCanvas.parentNode;
         media.classList.add('lb-media--3d');
         requestAnimationFrame(function () {
-          lbViewer = isCape ? makeBig(lbCanvas, media, skinSrc(capeSkinOf(t)), skinSrc(t.capa)) : makeBig(lbCanvas, media, skinSrc(t.skin));
+          lbViewer = isCape ? makeBig(lbCanvas, skinSrc(capeSkinOf(t)), skinSrc(t.capa)) : makeBig(lbCanvas, skinSrc(t.skin));
+          // si el visor tuvo que cambiar de lienzo (por ejemplo, de WebGL a Canvas 2D)
+          lbCanvas = lbViewer.v.canvas;
+          lbViewer.v.onCanvasChange = function (c) { lbCanvas = c; };
           lbUi.querySelectorAll('[data-anim]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.anim === 'idle')); });
+          clearGestures();
           spinBtn.setAttribute('aria-pressed', 'false');
-          lbViewer.v.controls.addEventListener('start', function () {
-            if (!lbViewer || !lbViewer.v.autoRotate) return;
-            lbViewer.v.autoRotate = false;
+          // al agarrarlo para girarlo, se apaga el giro automático
+          lbViewer.v.onGrab = function () {
+            if (!lbViewer || !lbViewer.v.isSpinning()) return;
+            lbViewer.v.setSpin(false);
             spinBtn.setAttribute('aria-pressed', 'false');
-            lbViewer.sync();
-          });
+          };
         });
       } else {
         lbCanvas.parentNode.classList.remove('lb-media--3d');

@@ -325,7 +325,7 @@ a.gitem:hover { transform: translateY(-4px); }
 
 .pf-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 280px; grid-auto-flow: dense; gap: 8px; }
 .pfi {
-  position: relative; overflow: hidden; border: 0; padding: 0; cursor: zoom-in; background: var(--bg-200); color: var(--ink-100); font: inherit; text-align: left;
+  position: relative; overflow: hidden; border: 0; padding: 0; cursor: pointer; background: var(--bg-200); color: var(--ink-100); font: inherit; text-align: left;
   animation: rise 520ms var(--ease) both;
 }
 .pfi--big { grid-column: span 2; grid-row: span 2; }
@@ -443,7 +443,8 @@ a.gitem:hover { transform: translateY(-4px); }
 .lb-canvas:active { cursor: grabbing; }
 .lb-skin-ui { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; pointer-events: none; }
 .lb-hint { background: rgba(11,12,15,.7); padding: 6px 10px; }
-.lb-anim { display: flex; gap: 6px; pointer-events: auto; }
+.lb-anim { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+.lb-skin-ui .lb-anim + .lb-anim { margin-left: auto; } /* gestos: a la derecha, debajo de las poses */
 .lb-chip { border: 0; cursor: pointer; height: 36px; padding: 0 14px; background: var(--bg-300); color: var(--ink-200); transform: skew(-10deg); transition: background 100ms, color 100ms; }
 .lb-chip > span { display: inline-block; transform: skew(10deg); font-family: 'Barlow Condensed', "Barlow Cond Fallback", "Arial Narrow", sans-serif; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 17px; }
 .lb-chip:hover { background: var(--bg-500); color: var(--ink-100); }
@@ -924,3 +925,100 @@ html.vuelta .stripe, html.vuelta .pfi { animation: none; }
 .nv-lb-prev { left: 24px; } .nv-lb-next { right: 24px; }
 .nv-lb .lb-close { position: fixed; top: 20px; right: 20px; }
 @media (prefers-reduced-motion: reduce) { .nv-gal-i img { transition: none; } }
+
+/* ── Tarjeta de skin / capa (variante A) ── */
+.pf-grid--a { grid-auto-rows: auto; }
+.pfi--a { display: flex; flex-direction: column; background: var(--bg-200); cursor: pointer; transition: background 100ms; --sel: var(--rareza, var(--accent)); }
+.pfi--a .pfa-img {
+  position: relative; display: block; flex: 1 1 auto; min-height: 0;
+  /* rayas inclinadas de antes + tono de la rareza */
+  --tinte: var(--bg-200);
+  --raya: rgba(255,255,255,.035);
+  background:
+    repeating-linear-gradient(-72deg, transparent 0 22px, var(--raya) 22px 24px),
+    var(--tinte);
+}
+.pf-grid--a .pfi--a .pfa-img { flex: none; aspect-ratio: 1 / 1; }
+.pf-grid--a .pfi--a.pfi--big .pfa-img { flex: 1 1 auto; aspect-ratio: auto; min-height: 360px; }
+.pfi--a .pfa-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: auto; transition: transform 400ms var(--ease); }
+.pfi--a:hover .pfa-img img { transform: scale(1.04); }
+.pfi--a.pfi--flat .pfa-img img { image-rendering: pixelated; padding: 28px; box-sizing: border-box; }
+.pfi--a.is-loading .pfa-img::after { content: ""; position: absolute; left: 50%; top: 46%; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: var(--accent); transform: rotate(45deg); animation: pulse3d 900ms ease-in-out infinite alternate; }
+.pfi--a .pfi-year { z-index: 2; }
+.pfa-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: var(--bg-000); flex: none; transition: background 100ms; }
+.pfa-title { font-size: 24px; line-height: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pfi--big .pfa-title { font-size: 40px; }
+.pfa-chip { flex: none; background: var(--bg-400); color: var(--ink-200); padding: 4px 10px; transform: skew(-10deg); }
+.pfa-vars { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px 10px; border-top: 1px solid var(--line); flex: none; }
+.pfa-faces { display: flex; gap: 4px; }
+.pfa-faces canvas { width: 24px; height: 24px; padding: 3px; box-sizing: content-box; background: var(--bg-400); image-rendering: pixelated; opacity: .5; }
+.pfa-faces canvas.on { background: var(--bg-500); opacity: 1; box-shadow: inset 0 -3px 0 var(--r, var(--sel)); }
+/* rareza: etiqueta arriba a la izquierda y línea de color arriba */
+.pfa-tag { position: absolute; top: 16px; left: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; background: var(--bg-000); transform: skew(-10deg); }
+.pfa-tag > * { transform: skew(10deg); }
+.pfa-tag i { width: 7px; height: 7px; background: var(--rareza); transform: skew(10deg) rotate(45deg); }
+.pfa-tag .mono { color: var(--rareza); }
+.pfi--rara::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 3px; background: var(--rareza); z-index: 3; }
+.pfi--a::after { z-index: 4; }
+/* fondo de la skin teñido apenas con el color de la rareza */
+.pfi--rara .pfa-img { --tinte: color-mix(in srgb, var(--rareza) 14%, var(--bg-200)); --raya: color-mix(in srgb, var(--rareza) 14%, transparent); }
+/* selección (mouse o teclado): marco del color de la rareza (o azul), fondo más claro y franja teñida */
+.pfi--a::after { inset: 0; width: auto; height: auto; background: none; border: 2px solid var(--sel); opacity: 0; transition: opacity 100ms; pointer-events: none; }
+.pfi--a:hover::after, .pfi--a:focus-visible::after { width: auto; opacity: 1; }
+.pfi--a:hover, .pfi--a:focus-visible { background: var(--bg-400); }
+.pfi--a:hover .pfa-strip, .pfi--a:focus-visible .pfa-strip { background: color-mix(in srgb, var(--sel) 22%, var(--bg-000)); }
+.pfi--rara:hover .pfa-img, .pfi--rara:focus-visible .pfa-img { --tinte: color-mix(in srgb, var(--rareza) 22%, var(--bg-200)); --raya: color-mix(in srgb, var(--rareza) 22%, transparent); }
+.pfi--a:not(.pfi--rara):hover .pfa-img, .pfi--a:not(.pfi--rara):focus-visible .pfa-img { --tinte: var(--bg-300); }
+@media (prefers-reduced-motion: reduce) { .pfi--a:hover .pfa-img img { transform: none; } }
+
+/* ── Visor de skins y capas (diseño "Ficha lateral") ── */
+/* fondo: rayas inclinadas + tono de la rareza (sin degradados ni brillos) */
+.lb-media--3d { background: repeating-linear-gradient(-72deg, transparent 0 22px, var(--lb-raya, rgba(255,255,255,.035)) 22px 24px), var(--lb-tinte, var(--bg-200)); }
+.lb-media--3d::after { display: none; }
+.lb-inner--rara .lb-media--3d { --lb-tinte: color-mix(in srgb, var(--rareza) 14%, var(--bg-200)); --lb-raya: color-mix(in srgb, var(--rareza) 14%, transparent); }
+/* variantes apiladas arriba a la izquierda */
+.lb-vars { top: 20px; left: 20px; right: auto; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 8px; background: var(--bg-000); }
+.lb-var { width: 48px; height: 48px; padding: 6px; gap: 0; justify-content: center; transform: none; background: var(--bg-200); }
+.lb-var > * { transform: none; }
+.lb-var span { display: none; }
+.lb-var canvas { width: 36px; height: 36px; background: transparent; opacity: .55; transition: opacity 100ms; }
+.lb-var:hover { background: var(--bg-400); }
+.lb-var:hover canvas { opacity: .85; }
+.lb-var[aria-pressed="true"] { background: var(--bg-500); box-shadow: inset 0 -3px 0 var(--r, var(--accent)); }
+.lb-var[aria-pressed="true"] canvas { opacity: 1; }
+.lb-vars-lbl { font-size: 10px; padding-top: 2px; }
+/* barra de controles abajo */
+.lb-skin-ui { left: 20px; right: 20px; bottom: 20px; justify-content: flex-start; gap: 12px; padding: 10px 12px; background: var(--bg-000); pointer-events: auto; }
+.lb-skin-ui .lb-anim { gap: 4px; }
+.lb-skin-ui .lb-chip { background: var(--bg-400); }
+.lb-sp { flex: 1; }
+.lb-ico { border: 0; cursor: pointer; width: 40px; height: 36px; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-400); color: var(--ink-100); transform: skew(-10deg); transition: background 100ms; }
+.lb-ico svg { transform: skew(10deg); width: 18px; height: 18px; }
+.lb-ico:hover { background: var(--bg-500); }
+.lb-ico[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.lb-ico:focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; }
+/* ficha a la derecha */
+.lb-inner--skin { grid-template-columns: minmax(0, 1fr) 400px; background: var(--bg-200); }
+.lb-inner--skin .lb-info { gap: 0; padding: 24px 0 0; }
+.lb-rar { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; height: 26px; margin: 9px 0 16px 24px; padding: 0 10px; background: var(--bg-000); transform: skew(-10deg); }
+.lb-rar > * { transform: skew(10deg); }
+.lb-rar i { width: 7px; height: 7px; background: var(--rareza); transform: skew(10deg) rotate(45deg); }
+.lb-rar .mono { color: var(--rareza); }
+.lb-inner--skin .lb-head { padding: 0 72px 20px 24px; }
+.lb-inner--skin .lb-rar[hidden] + .lb-head { padding-top: 34px; }
+.lb-inner--skin .lb-title { font-size: 60px; margin-top: 8px; }
+.lb-inner--skin .lb-desc { padding: 0 24px 16px; }
+.lb-inner--skin .lb-meta { gap: 0; }
+.lb-inner--skin .lb-info-row { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 24px; border-top: 0; border-bottom: 1px solid var(--line); }
+.lb-inner--skin .lb-info-row:first-child { padding-top: 14px; background: var(--bg-000); border-bottom: 0; }
+.lb-inner--skin .lb-info-val { font-size: 16px; }
+.lb-info-mono { color: var(--ink-100); }
+.lb-inner--skin .lb-actions { margin-top: auto; padding: 16px 24px; }
+.lb-inner--skin .lb-nav { margin-top: 0; padding: 14px 24px 22px; }
+.lb-skin-ui .lb-chip[aria-pressed="true"] { background: var(--accent); color: #fff; }
+@media (max-width: 1080px) { .lb-inner--skin { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .lb-inner--skin .lb-title { font-size: 40px; }
+  .lb-inner--skin .lb-head { padding-right: 24px; }
+  .lb-skin-ui { left: 12px; right: 12px; bottom: 12px; }
+}

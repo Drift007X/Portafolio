@@ -100,16 +100,19 @@
           <button type="button" class="lb-chip" data-cape-mode="elytra" aria-pressed="false"><span>Élitros</span></button>
         </div>
         <div class="lb-skin-ui" data-lb-skin-ui hidden>
-          <span class="mono lb-hint">Arrastrá para girar · Rueda para acercar</span>
           <div class="lb-anim" role="group" aria-label="Animación">
             <button type="button" class="lb-chip" data-anim="idle" aria-pressed="true"><span>Quieto</span></button>
             <button type="button" class="lb-chip" data-anim="walk" aria-pressed="false"><span>Caminar</span></button>
             <button type="button" class="lb-chip" data-anim="run" aria-pressed="false"><span>Correr</span></button>
-            <button type="button" class="lb-chip" data-spin aria-pressed="true"><span>Girar</span></button>
+            <button type="button" class="lb-chip" data-anim="sneak" aria-pressed="false"><span>Agachado</span></button>
           </div>
+          <span class="lb-sp"></span>
+          <button type="button" class="lb-ico" data-spin aria-pressed="false" aria-label="Girar solo" title="Girar solo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+          <button type="button" class="lb-ico" data-reset aria-label="Volver a la vista inicial" title="Volver a la vista inicial"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></button>
         </div>
       </div>
       <div class="lb-info">
+        <span class="lb-rar" data-lb-rar hidden><i aria-hidden="true"></i><span class="mono"></span></span>
         <div class="lb-head">
           <img class="lb-logo" data-lb-logo alt="" hidden>
           <div>
@@ -143,6 +146,7 @@
   <script src="js/i18n.js"></script>
   <script src="data/site.js"></script>
   <script src="data/novedades.js"></script>
+  <script src="js/skin3d.js"></script>
   <script src="js/main.js"></script>
   <span id="listo" hidden></span>
   <script type="speculationrules">
