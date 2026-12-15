@@ -5,7 +5,7 @@
     "name": "Scythes Vanilla",
     "id": "scythes_vanilla"
   },
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "latest": "1.6.1",
   "versions": [
     {
@@ -21,6 +21,7 @@
           "loader": "fabric",
           "name": "Fabric",
           "minecraft": [
+            "26.4",
             "26.3",
             "1.21.11"
           ]
@@ -40,14 +41,19 @@
           ]
         }
       ],
-      "platforms_text": "Fabric 26.3 and 1.21.11 · NeoForge 1.21.1 · Forge 1.20.1",
-      "summary": "Scythes Vanilla now has a config file, where you can change scythe stats, turn each enchantment on or off and adjust loot, mobs, trades and recipes.",
+      "platforms_text": "Fabric 26.4, 26.3 and 1.21.11 · NeoForge 1.21.1 · Forge 1.20.1",
+      "summary": "Scythes Vanilla now runs on Minecraft 26.4 and has a config file, where you can change scythe stats, turn each enchantment on or off and adjust loot, mobs, trades and recipes.",
       "notes": [],
       "sections": [
         {
           "id": "new-features",
           "title": "New Features",
           "items": [
+            {
+              "label": null,
+              "text": "Added Fabric 26.4 support",
+              "children": []
+            },
             {
               "label": null,
               "text": "Added a config file: config/scythes_vanilla.json",
@@ -60,6 +66,32 @@
             }
           ],
           "groups": [
+            {
+              "id": "new-features-fabric-26-4",
+              "title": "Fabric 26.4",
+              "items": [
+                {
+                  "label": null,
+                  "text": "New version of the mod for Minecraft 26.4 (Deep Freeze)",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Includes everything from Fabric 26.3, including the Copper Scythe and Scythe Designs",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Fabric 26.3 is still supported",
+                  "children": []
+                },
+                {
+                  "label": null,
+                  "text": "Frostbites never spawn holding a scythe",
+                  "children": []
+                }
+              ]
+            },
             {
               "id": "new-features-config-file",
               "title": "Config File",
