@@ -760,27 +760,16 @@ html.vuelta .stripe, html.vuelta .pfi { animation: none; }
 .ap-shot img { position: relative; display: block; width: 100%; height: auto; border: 1px solid var(--line); clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 36px 100%, 0 calc(100% - 36px)); }
 @media (max-width: 760px) { .ap-shot { padding: 0 0 8px 8px; } .ap-shot img { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); } }
 .ap-feats { grid-template-columns: repeat(4, 1fr); margin: 0; }
-.ap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 48px; }
-.ap-box { margin-top: 0; display: flex; flex-direction: column; }
-.ap-steps { grid-template-columns: 1fr; gap: 16px; }
-.ap-notes { padding: 24px 24px 8px; color: var(--ink-200); }
-.ap-notes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.ap-notes li { display: flex; gap: 12px; align-items: baseline; }
-.ap-notes li::before { content: "◆"; color: var(--accent-ink); font-size: 10px; flex: none; }
-.ap-more { margin-top: auto; padding: 16px 24px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .ap-back { display: inline-block; margin-top: 32px; color: var(--ink-300); text-decoration: none; }
 .ap-back:hover { color: var(--ink-100); }
 @media (max-width: 1080px) {
   .ap-hero { grid-template-columns: 1fr; gap: 28px; }
   .ap-media { max-width: 320px; }
   .ap-feats { grid-template-columns: 1fr 1fr; }
-  .ap-cols { grid-template-columns: 1fr; }
-}
+  }
 @media (max-width: 760px) {
   .ap-feats { grid-template-columns: 1fr; }
 }
-.ap-more .btn { height: 44px; padding: 0 22px; }
-.ap-more .btn > span { font-size: 18px; }
 
 /* ── Novedades: botón en el visor ── */
 .plat-btn--nov { background: var(--bg-500); color: var(--ink-100); }
