@@ -1,3 +1,26 @@
+// Carga el changelog de un proyecto de data/novedades.js en el idioma pedido
+// (si falta, el otro). Lo usan el botón «Novedades» y novedades.html.
+window.cargarChangelog = (function () {
+  var cache = {};
+  function bajar(url) {
+    if (!cache[url]) {
+      cache[url] = fetch(url, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+      cache[url].catch(function () { delete cache[url]; });
+    }
+    return cache[url];
+  }
+  return function (key, lang) {
+    var p = (window.NOVEDADES || {})[key];
+    if (!p || !p.changelog || !window.fetch) return Promise.reject(new Error('sin changelog'));
+    var otro = lang === 'en' ? 'es' : 'en';
+    var a = p.changelog[lang] || p.changelog[otro], b = p.changelog[otro];
+    return bajar(a).catch(function (e) { if (b && b !== a) return bajar(b); throw e; });
+  };
+})();
+
 // Llena la página con los datos de data/site.js
 (function () {
   var S = window.SITE;
@@ -724,7 +747,10 @@
           var lang = (window.I18N && window.I18N.get() === 'en') ? 'en' : 'es';
           window.cargarChangelog(nov, lang).then(function (d) {
             var b = an.querySelector('.nov-ver');
-            if (d && d.latest && b) { b.textContent = 'v' + d.latest; b.hidden = false; }
+            // La última versión que se muestra (las ocultas desde la app no cuentan)
+            var ext = ((window.NOVEDADES || {})[nov] || {}).versiones || {};
+            var vis = (d && d.versions || []).filter(function (x) { return !(ext[x.version] || {}).oculta; })[0];
+            if (vis && b) { b.textContent = 'v' + vis.version; b.hidden = false; }
           }).catch(function () {});
         }
       }

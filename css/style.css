@@ -910,3 +910,28 @@ html.vuelta .stripe, html.vuelta .pfi { animation: none; }
 @keyframes nv-pulse { from { opacity: .55; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .nv-skel span { animation: none; } }
 @media (max-width: 480px) { .nv-h3 { padding-left: 0; } .nv-group .nv-list { padding-left: 0; } }
+
+/* Novedades: extras por versión (Portafolio Manager) */
+.nv-dest { margin: 0; align-self: flex-start; font-weight: 700; color: #fff; background: var(--accent); padding: 6px 12px; transform: skew(-10deg); }
+.nv-h1row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.nv-copy { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; margin-bottom: 4px; border: 0; background: var(--bg-300); color: var(--ink-200); cursor: pointer; transform: skew(-10deg); transition: background 100ms, color 100ms; }
+.nv-copy > * { transform: skew(10deg); }
+.nv-copy .ic { width: 16px; height: 16px; }
+.nv-copy:hover { background: var(--bg-500); color: var(--ink-100); }
+.nv-copy:focus-visible, .nv-gal-i:focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; }
+.nv-video { position: relative; aspect-ratio: 16 / 9; background: var(--bg-200); margin-top: 10px; max-width: 78ch; }
+.nv-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.nv-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-top: 10px; max-width: 78ch; }
+.nv-gal-i { padding: 0; border: 0; background: var(--bg-200); cursor: zoom-in; aspect-ratio: 16 / 10; overflow: hidden; }
+.nv-gal-i img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 240ms var(--ease); }
+.nv-gal-i:hover img { transform: scale(1.04); }
+.nv-lb { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; color: var(--ink-100); }
+.nv-lb::backdrop { background: rgba(5,6,8,.88); }
+.nv-lb[open] { display: flex; align-items: center; justify-content: center; }
+.nv-lb-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 92vw; }
+.nv-lb-fig img { max-width: 92vw; max-height: 80vh; object-fit: contain; display: block; box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+.nv-lb-cap { color: var(--ink-200); font-weight: 600; text-align: center; max-width: 70ch; }
+.nv-lb-prev, .nv-lb-next { position: fixed; top: 50%; margin-top: -22px; }
+.nv-lb-prev { left: 24px; } .nv-lb-next { right: 24px; }
+.nv-lb .lb-close { position: fixed; top: 20px; right: 20px; }
+@media (prefers-reduced-motion: reduce) { .nv-gal-i img { transition: none; } }

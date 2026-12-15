@@ -21,7 +21,9 @@
       notas: 'Notas de versión', vacio: 'Elegí un proyecto', vacioTxt: 'Estos son los proyectos con registro de cambios.',
       noEsta: 'No encontramos esa versión', noEstaTxt: 'Te mostramos la última.',
       error: 'No pudimos cargar las novedades', errorTxt: 'Revisá tu conexión y recargá la página.', reintentar: 'Reintentar',
-      menos: 'Ver menos', mas: 'Ver todas', cargando: 'Cargando novedades…'
+      menos: 'Ver menos', mas: 'Ver todas', cargando: 'Cargando novedades…',
+      copiar: 'Copiar link', copiado: '¡Link copiado!', galeria: 'Capturas', cerrar: 'Cerrar', video: 'Video de la versión',
+      anteriorFoto: 'Foto anterior', siguienteFoto: 'Foto siguiente'
     },
     en: {
       autor: 'Written by', fecha: 'Published', versiones: 'Versions', actual: 'Latest',
@@ -30,7 +32,9 @@
       notas: 'Release notes', vacio: 'Pick a project', vacioTxt: 'These are the projects with a changelog.',
       noEsta: 'We couldn’t find that version', noEstaTxt: 'Here’s the latest one.',
       error: 'We couldn’t load the changelog', errorTxt: 'Check your connection and reload the page.', reintentar: 'Try again',
-      menos: 'Show less', mas: 'Show all', cargando: 'Loading changelog…'
+      menos: 'Show less', mas: 'Show all', cargando: 'Loading changelog…',
+      copiar: 'Copy link', copiado: 'Link copied!', galeria: 'Screenshots', cerrar: 'Close', video: 'Version video',
+      anteriorFoto: 'Previous photo', siguienteFoto: 'Next photo'
     }
   };
   // Íconos por id de sección (fijos en los dos idiomas)
@@ -121,20 +125,62 @@
     root.appendChild(sk);
   }
 
+  function ytId(u) {
+    var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/.exec(u || '');
+    return m ? m[1] : null;
+  }
+
+  // Visor de fotos de la galería
+  var visor = null;
+  function abrirFoto(fotos, i, T, l) {
+    if (!visor) {
+      visor = el('dialog', 'nv-lb');
+      visor.innerHTML = '<figure class="nv-lb-fig"><img alt=""><figcaption class="nv-lb-cap"></figcaption></figure>' +
+        '<button type="button" class="lb-btn nv-lb-prev">' + svg('<path d="M19 12H5M11 6l-6 6 6 6"/>') + '</button>' +
+        '<button type="button" class="lb-btn nv-lb-next">' + svg('<path d="M5 12h14M13 6l6 6-6 6"/>') + '</button>' +
+        '<button type="button" class="lb-close nv-lb-close">' + svg('<path d="M6 6l12 12M18 6L6 18"/>') + '</button>';
+      document.body.appendChild(visor);
+      visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+      visor.querySelector('.nv-lb-close').addEventListener('click', function () { visor.close(); });
+      visor.querySelector('.nv-lb-prev').addEventListener('click', function () { visor._mover(-1); });
+      visor.querySelector('.nv-lb-next').addEventListener('click', function () { visor._mover(1); });
+      visor.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') visor._mover(-1);
+        if (e.key === 'ArrowRight') visor._mover(1);
+      });
+    }
+    visor.querySelector('.nv-lb-close').setAttribute('aria-label', T.cerrar);
+    visor.querySelector('.nv-lb-prev').setAttribute('aria-label', T.anteriorFoto);
+    visor.querySelector('.nv-lb-next').setAttribute('aria-label', T.siguienteFoto);
+    var idx = i;
+    function mostrar() {
+      var f = fotos[idx], cap = (l === 'en' && f.en) || f.es || '';
+      visor.querySelector('img').src = f.src;
+      visor.querySelector('img').alt = cap;
+      var fc = visor.querySelector('figcaption'); fc.textContent = cap; fc.hidden = !cap;
+      visor.querySelector('.nv-lb-prev').hidden = visor.querySelector('.nv-lb-next').hidden = fotos.length < 2;
+    }
+    visor._mover = function (dd) { idx = (idx + dd + fotos.length) % fotos.length; mostrar(); };
+    mostrar();
+    if (visor.showModal) visor.showModal(); else visor.setAttribute('open', '');
+  }
+
   function dibujar(key, d, l, T) {
-    var p = N[key], vs = (d && d.versions) || [], u = leerUrl();
+    var p = N[key], ext = p.versiones || {}, u = leerUrl();
+    // Las versiones ocultas desde Portafolio Manager no se muestran
+    var vs = ((d && d.versions) || []).filter(function (x) { return !(ext[x.version] || {}).oculta; });
     if (!vs.length) throw new Error('vacío');
     var idx = 0, falta = false;
     if (u.v) {
       idx = vs.map(function (x) { return x.version; }).indexOf(u.v);
       if (idx < 0) { idx = 0; falta = true; }
     }
-    var v = vs[idx], tw = trabajoDe(p), last = idx === 0;
+    var v = vs[idx], tw = trabajoDe(p), last = idx === 0, e = ext[v.version] || {};
     var titulo = p.titulo || (d.mod && d.mod.name) || '';
     root.innerHTML = '';
 
     // Banner + etiqueta
-    var ban = p.banner || tw.imagen;
+    var ban = e.banner || p.banner || tw.imagen;
     var top = el('div', 'nv-top e1');
     if (ban) {
       var fig = el('figure', 'nv-banner');
@@ -155,7 +201,7 @@
       var x = el('div', 'nv-dato'); x.appendChild(el('span', 'mono', label)); x.appendChild(el('span', 'nv-dato-v', val)); side.appendChild(x);
     }
     if (p.autor) dato(T.autor, p.autor);
-    if (v.date) dato(T.fecha, fechaLinda(v.date, l));
+    if (v.date || e.fecha) dato(T.fecha, fechaLinda(v.date || e.fecha, l));
     var nav = el('nav', 'nv-vers');
     nav.setAttribute('aria-label', T.versiones);
     nav.appendChild(el('span', 'mono nv-vers-t', T.versiones));
@@ -187,7 +233,20 @@
     if (v.release && v.release.name) head.appendChild(el('span', 'nv-rel nv-rel--' + (v.release.type || 'release'), v.release.name));
     if (last) head.appendChild(el('span', 'nv-rel nv-rel--latest', T.actual));
     art.appendChild(head);
-    art.appendChild(el('h1', 'dsp nv-title', titulo + ' ' + v.version));
+    var dest = e.destacado && ((l === 'en' && e.destacado.en) || e.destacado.es);
+    if (dest) art.appendChild(el('p', 'nv-dest', dest));
+    var h1 = el('div', 'nv-h1row');
+    h1.appendChild(el('h1', 'dsp nv-title', titulo + ' ' + v.version));
+    var cp = el('button', 'nv-copy mono'); cp.type = 'button';
+    cp.innerHTML = svg('<path d="M8 8h12v12H8zM4 16V4h12"/>');
+    cp.appendChild(el('span', null, T.copiar));
+    cp.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      var ok = function () { cp.querySelector('span').textContent = T.copiado; setTimeout(function () { cp.querySelector('span').textContent = T.copiar; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function () {}); else ok();
+    });
+    h1.appendChild(cp);
+    art.appendChild(h1);
     if (v.platforms && v.platforms.length) {
       var pl = el('div', 'lb-tags nv-plats');
       v.platforms.forEach(function (x) {
@@ -199,6 +258,36 @@
     }
     if (v.summary) art.appendChild(el('p', 'nv-intro', v.summary));
     (v.notes || []).forEach(function (n) { art.appendChild(el('p', 'nv-note', n)); });
+
+    // Video y capturas que se cargan desde Portafolio Manager
+    var yt = ytId(e.video);
+    if (yt) {
+      var vb = el('div', 'nv-video');
+      var fr = el('iframe');
+      fr.src = 'https://www.youtube-nocookie.com/embed/' + yt;
+      fr.title = T.video + ' ' + v.version;
+      fr.loading = 'lazy';
+      fr.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      fr.setAttribute('allowfullscreen', '');
+      fr.referrerPolicy = 'strict-origin-when-cross-origin';
+      vb.appendChild(fr); art.appendChild(vb);
+    }
+    var fotos = (e.galeria || []).filter(function (f) { return f && f.src; });
+    if (fotos.length) {
+      var gl = el('div', 'nv-gal');
+      gl.setAttribute('aria-label', T.galeria);
+      gl.setAttribute('role', 'list');
+      fotos.forEach(function (f, i) {
+        var cap = (l === 'en' && f.en) || f.es || '';
+        var bt = el('button', 'nv-gal-i'); bt.type = 'button'; bt.setAttribute('role', 'listitem');
+        bt.setAttribute('aria-label', cap || (T.galeria + ' ' + (i + 1)));
+        var im = el('img'); im.src = f.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+        bt.appendChild(im);
+        bt.addEventListener('click', function () { abrirFoto(fotos, i, T, l); });
+        gl.appendChild(bt);
+      });
+      art.appendChild(gl);
+    }
 
     (v.sections || []).forEach(function (s) {
       if (!(s.items && s.items.length) && !(s.groups && s.groups.length)) return;
@@ -219,7 +308,8 @@
       art.appendChild(sec);
     });
 
-    if (tw.modrinth || tw.curseforge) {
+    var dls = (e.descargas || []).filter(function (x) { return x && x.url; });
+    if (dls.length || tw.modrinth || tw.curseforge) {
       var ds = el('section', 'nv-sec');
       ds.appendChild(el('h2', 'dsp nv-h2 nv-h2--plain', last ? T.descargar : T.descargarOtra));
       var acts = el('div', 'lb-actions');
@@ -228,13 +318,17 @@
         a.innerHTML = '<span><img src="assets/icons/' + icon + '.svg" alt=""> ' + name + '</span>';
         acts.appendChild(a);
       };
-      if (tw.modrinth) plat(last ? tw.modrinth : tw.modrinth.replace(/\/$/, '') + '/versions', 'Modrinth', 'modrinth', 'plat-btn--mr');
-      if (tw.curseforge) plat(last ? tw.curseforge : tw.curseforge.replace(/\/$/, '') + '/files', 'CurseForge', 'curseforge', 'plat-btn--cf');
+      var mrs = dls.filter(function (x) { return x.plat === 'modrinth'; }), cfs = dls.filter(function (x) { return x.plat === 'curseforge'; });
+      // Descarga directa de esta versión (si se buscó en la app); si no, la página del mod o su lista de archivos
+      if (mrs.length) mrs.forEach(function (x) { plat(x.url, mrs.length > 1 ? 'Modrinth · ' + x.nombre : 'Modrinth', 'modrinth', 'plat-btn--mr'); });
+      else if (tw.modrinth) plat(last ? tw.modrinth : tw.modrinth.replace(/\/$/, '') + '/versions', 'Modrinth', 'modrinth', 'plat-btn--mr');
+      if (cfs.length) cfs.forEach(function (x) { plat(x.url, 'CurseForge', 'curseforge', 'plat-btn--cf'); });
+      else if (tw.curseforge) plat(last ? tw.curseforge : tw.curseforge.replace(/\/$/, '') + '/files', 'CurseForge', 'curseforge', 'plat-btn--cf');
       ds.appendChild(acts);
       art.appendChild(ds);
     }
 
-    var av = p.aviso && (p.aviso[l] || p.aviso.es);
+    var av = p.aviso && p.aviso.activo !== false && (p.aviso[l] || p.aviso.es);
     if (av && av.length) art.appendChild(alerta('', av[0], av[1]));
 
     // Anterior (más vieja) / Siguiente (más nueva)
