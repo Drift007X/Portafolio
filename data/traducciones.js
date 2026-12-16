@@ -21,5 +21,6 @@ window.TRADUCCIONES = {
   "Halloween": "Halloween",
   "plus": "plus",
   "Normal": "Normal",
-  "Bare Bones": "Bare Bones"
+  "Bare Bones": "Bare Bones",
+  "Basic": "Basic"
 };

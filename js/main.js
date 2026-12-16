@@ -196,7 +196,7 @@ window.cargarChangelog = (function () {
           (feats ? '<ul class="app-feats">' + feats + '</ul>' : '') +
           '<div class="app-foot">' +
             (a.pagina
-              ? '<a class="btn btn--main app-ver"><span>Ver app <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="mono app-dl" target="_blank" rel="noopener">Descargar directo</a>'
+              ? '<a class="btn btn--main app-ver"><span>Ver app <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>'
               : listo
               ? '<a class="btn btn--main" target="_blank" rel="noopener"><span>Descargar <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg></span></a>'
               : '<button class="btn btn--off" type="button" disabled><span>Próximamente</span></button><span class="mono app-note">Aviso por mis redes cuando salga</span>') +
@@ -213,7 +213,7 @@ window.cargarChangelog = (function () {
       card.querySelector('.app-desc').textContent = a.detalle || '';
       var lis = card.querySelectorAll('.app-feats li span');
       (a.funciones || []).forEach(function (f, j) { lis[j].textContent = f; });
-      if (a.pagina) { card.querySelector('.app-ver').href = a.pagina; card.querySelector('.app-dl').href = a.descarga || a.pagina; }
+      if (a.pagina) card.querySelector('.app-ver').href = a.pagina;
       else if (listo) card.querySelector('.app-foot a').href = a.descarga;
       appsBox.appendChild(card);
     });
