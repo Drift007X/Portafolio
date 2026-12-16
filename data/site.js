@@ -2644,8 +2644,8 @@ window.SITE = {
   ],
   "rarezas": [
     {
-      "id": "bare-bones",
-      "nombre": "Bare Bones",
+      "id": "basic",
+      "nombre": "Basic",
       "color": "#baf2c8"
     },
     {
