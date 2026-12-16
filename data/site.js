@@ -2641,5 +2641,32 @@ window.SITE = {
       "descripcion": "",
       "descarga": ""
     }
+  ],
+  "rarezas": [
+    {
+      "id": "bare-bones",
+      "nombre": "Bare Bones",
+      "color": "#baf2c8"
+    },
+    {
+      "id": "normal",
+      "nombre": "Normal",
+      "color": "#5b85e6"
+    },
+    {
+      "id": "plus",
+      "nombre": "plus",
+      "color": "#FFC94D"
+    },
+    {
+      "id": "navidad",
+      "nombre": "Navidad",
+      "color": "#7accff"
+    },
+    {
+      "id": "halloween",
+      "nombre": "Halloween",
+      "color": "#e66b4c"
+    }
   ]
 };
