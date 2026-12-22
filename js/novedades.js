@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  Página de novedades (novedades.html?p=<proyecto>&v=<versión>)
+//  Página de novedades (novedades?p=<proyecto>&v=<versión>)
 //  Dibuja una versión del changelog al estilo de las notas de
 //  versión de Minecraft. Los datos vienen de los JSON que genera
 //  el proyecto de mods (schema 2, ver data/novedades.js):
@@ -65,7 +65,7 @@
   function trabajoDe(p) {
     return (S.portafolio || []).filter(function (t) { return t.titulo === p.trabajo && (!p.categoria || t.categoria === p.categoria); })[0] || {};
   }
-  function href(key, v) { return 'novedades.html?p=' + encodeURIComponent(key) + (v ? '&v=' + encodeURIComponent(v) : ''); }
+  function href(key, v) { return 'novedades?p=' + encodeURIComponent(key) + (v ? '&v=' + encodeURIComponent(v) : ''); }
   function leerUrl() {
     var q = new URLSearchParams(location.search);
     return { p: q.get('p') || '', v: (q.get('v') || '').replace(/^v/, '') };

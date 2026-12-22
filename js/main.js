@@ -1,5 +1,5 @@
 // Carga el changelog de un proyecto de data/novedades.js en el idioma pedido
-// (si falta, el otro). Lo usan el botón «Novedades» y novedades.html.
+// (si falta, el otro). Lo usan el botón «Novedades» y la página de novedades.
 window.cargarChangelog = (function () {
   var cache = {};
   function bajar(url) {
@@ -25,6 +25,18 @@ window.cargarChangelog = (function () {
 (function () {
   var S = window.SITE;
   if (!S) return;
+
+  // Direcciones sin .html: en la web se limpian; abriendo los archivos en la PC se les agrega
+  var LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (!LOCAL && /\.html$/.test(location.pathname)) {
+    history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+  }
+  if (LOCAL) document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href');
+    if (!h) return;
+    if (h === './') a.setAttribute('href', 'index.html');
+    else if (/^[a-z]+([?#]|$)/.test(h)) a.setAttribute('href', h.replace(/^[a-z]+/, '$&.html'));
+  }, true);
 
   function all(sel) { return document.querySelectorAll(sel); }
   function setText(sel, txt) { all(sel).forEach(function (el) { el.textContent = txt; }); }
@@ -213,7 +225,7 @@ window.cargarChangelog = (function () {
       card.querySelector('.app-desc').textContent = a.detalle || '';
       var lis = card.querySelectorAll('.app-feats li span');
       (a.funciones || []).forEach(function (f, j) { lis[j].textContent = f; });
-      if (a.pagina) card.querySelector('.app-ver').href = a.pagina;
+      if (a.pagina) card.querySelector('.app-ver').href = a.pagina.replace(/\.html$/, '');
       else if (listo) card.querySelector('.app-foot a').href = a.descarga;
       appsBox.appendChild(card);
     });
@@ -248,8 +260,18 @@ window.cargarChangelog = (function () {
     var cats = (S.categorias || []).map(function (c) { return typeof c === 'string' ? { nombre: c, desc: '' } : c; });
     var items = S.portafolio;
     var actual = 'Todo';
-    var h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase();
-    cats.forEach(function (c) { if (c.nombre.toLowerCase() === h) actual = c.nombre; });
+    // Cada categoría tiene su dirección: /skins, /mods… (skins.html y las demás traen acá con #skins)
+    var slug = function (t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var PAGINAS = ['index', 'apps', 'contacto', 'dragesound', 'dragetube', 'novedades', 'portafolio', 'proyectos'];
+    var dirCat = function (c) {
+      if (c === 'Todo') return LOCAL ? location.pathname : 'portafolio';
+      var s = slug(c);
+      return LOCAL || !s || PAGINAS.indexOf(s) >= 0 ? (LOCAL ? '' : 'portafolio') + '#' + encodeURIComponent(s || c) : s;
+    };
+    var h = (location.hash || '').slice(1);
+    try { h = decodeURIComponent(h); } catch (e) {}
+    cats.forEach(function (c) { if (h && (slug(c.nombre) === slug(h) && slug(h) || c.nombre === h)) actual = c.nombre; });
+    if (actual !== 'Todo') history.replaceState(null, '', dirCat(actual));
 
     var q = function (sel) { return document.querySelector(sel); };
     q('[data-pf-total]').textContent = items.length;
@@ -486,7 +508,7 @@ window.cargarChangelog = (function () {
     function setCat(c) {
       actual = c;
       yearSel = 'all';
-      history.replaceState(null, '', c === 'Todo' ? location.pathname : '#' + encodeURIComponent(c));
+      history.replaceState(null, '', dirCat(c));
       render();
     }
 
@@ -715,7 +737,7 @@ window.cargarChangelog = (function () {
       var nov = novedadesDe(t);
       if (nov) {
         var an = document.createElement('a'); an.className = 'btn plat-btn plat-btn--nov';
-        an.href = 'novedades.html?p=' + encodeURIComponent(nov);
+        an.href = 'novedades?p=' + encodeURIComponent(nov);
         an.innerHTML = '<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Novedades <b class="nov-ver notranslate" hidden></b></span>';
         acts.appendChild(an);
         // La última versión sale del changelog (si no carga, el botón queda sin número)
