@@ -12,6 +12,9 @@
     var ruta = location.pathname;
     try { ruta = decodeURIComponent(ruta); } catch (e) {}
     ruta = ruta.replace(/^\/portafolio\/(?=.)/i, '/').replace(/^\/|\/$/g, '').replace(/\.html$/i, '');
+    // Versión de novedades que todavía no tiene su página
+    var nov = /^novedades\/([^\/]+)(?:\/([^\/]+))?$/i.exec(ruta);
+    if (nov) { location.replace('/novedades.html?p=' + encodeURIComponent(nov[1].toLowerCase()) + (nov[2] ? '&v=' + encodeURIComponent(nov[2]) : '') + location.hash); return; }
     if (!ruta || ruta.indexOf('/') >= 0) return;
     var s = slug(ruta);
     var paginas = ['apps', 'contacto', 'dragesound', 'dragetube', 'novedades', 'portafolio'];

@@ -268,9 +268,15 @@ window.cargarChangelog = (function () {
       var s = slug(c);
       return LOCAL || !s || PAGINAS.indexOf(s) >= 0 ? (LOCAL ? '' : 'portafolio') + '#' + encodeURIComponent(s || c) : s;
     };
-    var h = (location.hash || '').slice(1);
-    try { h = decodeURIComponent(h); } catch (e) {}
-    cats.forEach(function (c) { if (h && (slug(c.nombre) === slug(h) && slug(h) || c.nombre === h)) actual = c.nombre; });
+    var catDeHash = function () {
+      var h = (location.hash || '').slice(1), r = '';
+      try { h = decodeURIComponent(h); } catch (e) {}
+      cats.forEach(function (c) { if (h && (slug(c.nombre) === slug(h) && slug(h) || c.nombre === h)) r = c.nombre; });
+      return r;
+    };
+    actual = catDeHash() || actual;
+    // Pegar portafolio#Skins con la página ya abierta no la recarga: se cambia de categoría acá
+    window.addEventListener('hashchange', function () { var c = catDeHash(); if (c) setCat(c); });
     if (actual !== 'Todo') history.replaceState(null, '', dirCat(actual));
 
     var q = function (sel) { return document.querySelector(sel); };
@@ -737,7 +743,7 @@ window.cargarChangelog = (function () {
       var nov = novedadesDe(t);
       if (nov) {
         var an = document.createElement('a'); an.className = 'btn plat-btn plat-btn--nov';
-        an.href = 'novedades?p=' + encodeURIComponent(nov);
+        an.href = (LOCAL ? 'novedades?p=' : 'novedades/') + encodeURIComponent(nov);
         an.innerHTML = '<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Novedades <b class="nov-ver notranslate" hidden></b></span>';
         acts.appendChild(an);
         // La última versión sale del changelog (si no carga, el botón queda sin número)

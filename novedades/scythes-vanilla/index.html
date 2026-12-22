@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <base href="/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scythes Vanilla · Novedades · Drift007_</title>
+  <meta name="description" content="Todas las versiones de Scythes Vanilla y sus cambios.">
+  <meta name="theme-color" content="#4B7BEC">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Drift007_">
+  <meta property="og:title" content="Scythes Vanilla · Novedades">
+  <meta property="og:description" content="Todas las versiones de Scythes Vanilla y sus cambios.">
+  <meta property="og:url" content="https://drift007.xyz/novedades/scythes-vanilla">
+  <link rel="canonical" href="https://drift007.xyz/novedades/scythes-vanilla">
+  <meta property="og:image" content="https://drift007.xyz/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Drift007_ · Designer · Argentina">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scythes Vanilla · Novedades">
+  <meta name="twitter:description" content="Todas las versiones de Scythes Vanilla y sus cambios.">
+  <meta name="twitter:image" content="https://drift007.xyz/assets/img/og.png">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-latin-800-italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-500-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-latin-700-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin-600-normal.woff2" crossorigin>
+  <script>
+    // Si ya viste una página en esta visita, no se repite la animación de entrada
+    (function (h) {
+      try { if (sessionStorage.getItem('visto')) h.classList.add('vuelta'); else sessionStorage.setItem('visto', '1'); } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <!-- Espera a que el contenido esté armado antes de mostrar la página (sin parpadeo) -->
+  <link rel="expect" href="/novedades/scythes-vanilla/#listo" blocking="render">
+  <link rel="preconnect" href="https://media.forgecdn.net">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar" data-topbar>
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="Ir al inicio">
+        <span class="brand-mark"><img class="brand-img" src="assets/img/perfil-sm.webp" alt="" width="40" height="40"></span>
+        <span class="dsp brand-name" data-nombre>Drift007_</span>
+        <span class="crumb dsp" aria-hidden="true"><span class="crumb-sep">/</span>Novedades<span class="crumb-sep">/</span><span class="notranslate" data-nov-crumb></span></span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="links" aria-label="Secciones">
+        <a href="apps" class="tab"><span>Apps</span></a>
+        <a href="portafolio" class="tab tab--on"><span>Portafolio</span></a>
+        <a href="contacto" class="btn btn--main btn--sm nav-cta"><span>Contacto</span></a>
+      </nav>
+    </div>
+    <div class="topbar-line" aria-hidden="true"></div>
+  </header>
+
+  <main class="page nv" id="contenido">
+    <div class="work-stripes" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap">
+      <a class="mono nv-back" href="portafolio">← Volver al portafolio</a>
+      <div class="notranslate" data-nov></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="diamond" aria-hidden="true"></span>
+      <button class="mono copy" type="button" data-discord><span class="copy-in">Discord: <strong data-discord-user>Drift007_</strong> <span class="copy-hint">Copiar</span></span></button>
+      <span class="mono stamp" data-trayectoria>Desde 2022 — 2026</span>
+    </div>
+  </footer>
+
+  <script src="data/traducciones.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="data/site.js"></script>
+  <script src="data/novedades.js"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="js/novedades.js?v=2"></script>
+  <span id="listo" hidden></span>
+  <script type="speculationrules">
+  { "prerender": [{ "source": "list", "urls": ["./", "apps", "portafolio", "contacto"], "eagerness": "moderate" }] }
+  </script>
+</body>
+</html>

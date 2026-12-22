@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  Página de novedades (novedades?p=<proyecto>&v=<versión>)
+//  Página de novedades (/novedades/<proyecto>/<versión>)
 //  Dibuja una versión del changelog al estilo de las notas de
 //  versión de Minecraft. Los datos vienen de los JSON que genera
 //  el proyecto de mods (schema 2, ver data/novedades.js):
@@ -65,8 +65,33 @@
   function trabajoDe(p) {
     return (S.portafolio || []).filter(function (t) { return t.titulo === p.trabajo && (!p.categoria || t.categoria === p.categoria); })[0] || {};
   }
-  function href(key, v) { return 'novedades?p=' + encodeURIComponent(key) + (v ? '&v=' + encodeURIComponent(v) : ''); }
+  // En la web la dirección es /novedades/<proyecto>/<versión>; abriendo los archivos en la PC, ?p= y &v=
+  var LOCAL = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function href(key, v) {
+    var k = encodeURIComponent(key), w = v ? encodeURIComponent(v) : '';
+    return LOCAL ? 'novedades?p=' + k + (w ? '&v=' + w : '') : '/novedades/' + k + (w ? '/' + w : '');
+  }
+  // Los links viejos (?p= y &v=) y los que terminan en / pasan a la dirección corta
+  function limpiarUrl() {
+    if (LOCAL) return;
+    var u = leerUrl();
+    if (!N[u.p]) {
+      if (/^\/novedades\/(index\.html)?$/.test(location.pathname)) history.replaceState(null, '', '/novedades' + location.search + location.hash);
+      return;
+    }
+    if (!document.querySelector('base')) {
+      // Sin esto, assets/… y los links del menú se buscarían dentro de /novedades/
+      var b = document.createElement('base'); b.href = '/';
+      document.head.insertBefore(b, document.head.firstChild);
+    }
+    var nueva = href(u.p, u.v);
+    if (location.pathname + location.search !== nueva) history.replaceState(null, '', nueva + location.hash);
+  }
   function leerUrl() {
+    var m = /^\/novedades\/([^\/]+)(?:\/([^\/]+))?\/?$/.exec(location.pathname);
+    if (m && m[1] !== 'index.html') {
+      try { return { p: decodeURIComponent(m[1]), v: decodeURIComponent(m[2] || '').replace(/^index\.html$/, '').replace(/^v/, '') }; } catch (e) {}
+    }
     var q = new URLSearchParams(location.search);
     return { p: q.get('p') || '', v: (q.get('v') || '').replace(/^v/, '') };
   }
@@ -382,6 +407,15 @@
     });
   }
 
+  // Con <base>, los links #… saldrían de la página: se resuelven acá
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.skip');
+    var dest = a && document.getElementById(a.getAttribute('href').split('#')[1]);
+    if (!dest) return;
+    e.preventDefault();
+    dest.tabIndex = -1; dest.focus(); dest.scrollIntoView();
+  });
+
   // Cambiar de versión sin recargar
   root.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-v]');
@@ -392,11 +426,12 @@
     var top = root.getBoundingClientRect().top + window.scrollY - 90;
     if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   });
-  window.addEventListener('popstate', mostrarPagina);
+  window.addEventListener('popstate', function () { limpiarUrl(); mostrarPagina(); });
   // Al tocar ES / EN se carga el changelog de ese idioma
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('[data-lang]')) setTimeout(mostrarPagina, 0);
   });
 
+  limpiarUrl();
   mostrarPagina();
 })();
