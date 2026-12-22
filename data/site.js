@@ -1385,7 +1385,14 @@ window.SITE = {
       "destacado": false,
       "descripcion": "",
       "descarga": "assets/skins/v_2026.png",
-      "url": ""
+      "url": "",
+      "variantes": [
+        {
+          "nombre": "Navidad",
+          "skin": "assets/skins/v_navidad_2026.png",
+          "rareza": "navidad"
+        }
+      ]
     },
     {
       "titulo": "Drift",
