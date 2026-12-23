@@ -35,7 +35,7 @@ window.cargarChangelog = (function () {
     var a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href');
     if (!h) return;
     if (h === './') a.setAttribute('href', 'index.html');
-    else if (/^[a-z]+([?#]|$)/.test(h)) a.setAttribute('href', h.replace(/^[a-z]+/, '$&.html'));
+    else if (/^[a-z0-9-]+([?#]|$)/.test(h)) a.setAttribute('href', h.replace(/^[a-z0-9-]+/, '$&.html'));
   }, true);
 
   function all(sel) { return document.querySelectorAll(sel); }
@@ -262,7 +262,7 @@ window.cargarChangelog = (function () {
     var actual = 'Todo';
     // Cada categoría tiene su dirección: /skins, /mods… (skins.html y las demás traen acá con #skins)
     var slug = function (t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
-    var PAGINAS = ['index', 'apps', 'contacto', 'dragesound', 'dragetube', 'novedades', 'portafolio', 'proyectos'];
+    var PAGINAS = ['index', 'apps', 'contacto', 'novedades', 'portafolio', 'proyectos'].concat((S.apps || []).map(function (a) { return String(a.pagina || '').replace(/\.html$/, ''); }));
     var dirCat = function (c) {
       if (c === 'Todo') return LOCAL ? location.pathname : 'portafolio';
       var s = slug(c);

@@ -88,7 +88,7 @@ window.SITE = {
       "nombre": "Elysis Creative",
       "iniciales": "EC",
       "color": "#4B7BEC",
-      "logo": "assets/img/elysis.webp",
+      "logo": "assets/img/experiencia/elysis.webp",
       "rol": "Co-CEO · Diseñador de pixel art",
       "detalle": "",
       "meta": "2023 — 2026",
@@ -98,7 +98,7 @@ window.SITE = {
       "nombre": "Dragetube",
       "iniciales": "DT",
       "color": "#2C2E35",
-      "logo": "assets/img/dragetube.webp",
+      "logo": "assets/img/apps/dragetube.webp",
       "rol": "App de escritorio",
       "detalle": "Avatar que reacciona a tu voz, listo para los streams.",
       "meta": "Próximamente",
@@ -108,7 +108,7 @@ window.SITE = {
       "nombre": "DrageSound",
       "iniciales": "DS",
       "color": "#2C2E35",
-      "logo": "assets/img/dragesound.webp",
+      "logo": "assets/img/apps/dragesound.webp",
       "rol": "App de escritorio",
       "detalle": "Escuchá música sin tantos problemas.",
       "meta": "Próximamente",
@@ -122,7 +122,7 @@ window.SITE = {
       "rol": "Co-CEO · Diseñador de pixel art",
       "periodo": "2023 — 2026",
       "detalle": "",
-      "logo": "assets/img/elysis.webp",
+      "logo": "assets/img/experiencia/elysis.webp",
       "url": "https://www.elysiscreative.com/"
     },
     {
@@ -147,7 +147,7 @@ window.SITE = {
   "apps": [
     {
       "nombre": "DrageSound",
-      "logo": "assets/img/dragesound.webp",
+      "logo": "assets/img/apps/dragesound.webp",
       "estado": "Disponible",
       "pagina": "dragesound.html",
       "repo": "DriftWebs/DrageSound-versiones",
@@ -163,7 +163,11 @@ window.SITE = {
     },
     {
       "nombre": "Dragetube",
-      "logo": "assets/img/dragetube.webp",
+      "logo": "assets/img/apps/dragetube.webp",
+      "captura": "assets/img/apps/dragetube-captura.webp",
+      "capturaTexto": "Captura de Dragetube: editor de voz con el avatar en el centro",
+      "capturaAncho": 1920,
+      "capturaAlto": 1151,
       "estado": "Disponible",
       "pagina": "dragetube.html",
       "repo": "DriftWebs/Dragetube-versiones",
