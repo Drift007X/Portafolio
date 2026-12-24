@@ -22,5 +22,10 @@ window.TRADUCCIONES = {
   "plus": "plus",
   "Normal": "Normal",
   "Bare Bones": "Bare Bones",
-  "Basic": "Basic"
+  "Basic": "Basic",
+  "Notas y recordatorios por voz: apretás un atajo, hablás y queda anotado.": "Voice notes and reminders: hold a shortcut, speak, and it is saved.",
+  "Entiende fechas y horas": "Understands dates and times",
+  "Te avisa en voz alta": "Reminds you out loud",
+  "Dictado en tu PC, sin internet": "On-device dictation, no internet needed",
+  "Calendario y búsqueda": "Calendar and search"
 };

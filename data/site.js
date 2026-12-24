@@ -180,6 +180,22 @@ window.SITE = {
       ],
       "sistema": "Windows 10/11",
       "descarga": "https://github.com/DriftWebs/Dragetube-versiones/releases/latest"
+    },
+    {
+      "nombre": "DrageNotify",
+      "logo": "assets/img/apps/dragenotify.webp",
+      "estado": "Disponible",
+      "pagina": "dragenotify.html",
+      "repo": "DriftWebs/DrageNotify-versiones",
+      "detalle": "Notas y recordatorios por voz: apretás un atajo, hablás y queda anotado.",
+      "funciones": [
+        "Entiende fechas y horas",
+        "Te avisa en voz alta",
+        "Dictado en tu PC, sin internet",
+        "Calendario y búsqueda"
+      ],
+      "sistema": "Windows 10/11",
+      "descarga": "https://github.com/DriftWebs/DrageNotify-versiones/releases/latest"
     }
   ],
   "categorias": [
