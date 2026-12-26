@@ -27,5 +27,6 @@ window.TRADUCCIONES = {
   "Entiende fechas y horas": "Understands dates and times",
   "Te avisa en voz alta": "Reminds you out loud",
   "Dictado en tu PC, sin internet": "On-device dictation, no internet needed",
-  "Calendario y búsqueda": "Calendar and search"
+  "Calendario y búsqueda": "Calendar and search",
+  "si bajás el AppImage, dale permiso de ejecución y abrilo.": "if you download the AppImage, make it executable and open it."
 };

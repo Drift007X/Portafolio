@@ -178,7 +178,7 @@ window.SITE = {
         "Tu chat mueve al avatar",
         "Liviano: el audio va en Rust"
       ],
-      "sistema": "Windows 10/11",
+      "sistema": "Windows 10/11 · Linux",
       "descarga": "https://github.com/DriftWebs/Dragetube-versiones/releases/latest"
     },
     {
