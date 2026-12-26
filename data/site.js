@@ -147,6 +147,7 @@ window.SITE = {
   "apps": [
     {
       "nombre": "DrageSound",
+      "tipo": "Música",
       "logo": "assets/img/apps/dragesound.webp",
       "estado": "Disponible",
       "pagina": "dragesound.html",
@@ -163,6 +164,7 @@ window.SITE = {
     },
     {
       "nombre": "Dragetube",
+      "tipo": "Streaming",
       "logo": "assets/img/apps/dragetube.webp",
       "captura": "assets/img/apps/dragetube-captura.webp",
       "capturaTexto": "Captura de Dragetube: editor de voz con el avatar en el centro",
@@ -182,7 +184,25 @@ window.SITE = {
       "descarga": "https://github.com/DriftWebs/Dragetube-versiones/releases/latest"
     },
     {
+      "nombre": "Dragetube Lite",
+      "tipo": "Streaming",
+      "logo": "assets/img/apps/dragetube-lite.webp",
+      "estado": "Disponible",
+      "pagina": "dragetube-lite.html",
+      "repo": "DriftWebs/DragetubeLite-versiones",
+      "detalle": "El hermano liviano de Dragetube: tu avatar reacciona a tu voz sin exigirle a tu PC.",
+      "funciones": [
+        "Hasta 4 imágenes por expresión",
+        "Atajos aunque estés jugando",
+        "Trae tus avatares de Dragetube",
+        "Listo para OBS y Meld Studio"
+      ],
+      "sistema": "Windows 10/11",
+      "descarga": "https://github.com/DriftWebs/DragetubeLite-versiones/releases/latest"
+    },
+    {
       "nombre": "DrageNotify",
+      "tipo": "Productividad",
       "logo": "assets/img/apps/dragenotify.webp",
       "estado": "Disponible",
       "pagina": "dragenotify.html",

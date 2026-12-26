@@ -189,46 +189,98 @@ window.cargarChangelog = (function () {
     });
   }
 
-  // Apps
+  // Apps: tarjetas chicas, con filtro por tipo y buscador (aparece cuando ya hay varias)
   var appsBox = document.querySelector('[data-apps]');
   if (appsBox && S.apps) {
-    S.apps.forEach(function (a, i) {
-      var card = document.createElement('article');
-      card.className = 'app';
+    var BUSCAR_DESDE = 7;
+    var plano = function (t) { return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
+    var dirTipo = function (t) { return plano(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+    var bar = document.querySelector('[data-apps-bar]');
+    var vacio = document.querySelector('[data-apps-vacio]');
+    var tipoOn = '', busca = '', tipos = [];
+
+    var fichas = S.apps.map(function (a) {
       var listo = !!a.descarga;
-      var feats = (a.funciones || []).map(function (f) {
-        return '<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span></span></li>';
-      }).join('');
+      var card = document.createElement(a.pagina || listo ? 'a' : 'article');
+      card.className = 'app';
+      if (a.pagina) card.href = a.pagina.replace(/\.html$/, '');
+      else if (listo) { card.href = a.descarga; card.target = '_blank'; card.rel = 'noopener'; }
       card.innerHTML =
-        '<div class="app-media"><span class="mono wnum"></span><img class="app-logo" alt="" width="220" height="220"></div>' +
-        '<div class="app-body">' +
-          '<div class="app-meta"><span class="mono app-badge"><span></span></span><span class="mono app-sys"></span></div>' +
+        '<span class="app-media"></span>' +
+        '<span class="app-body">' +
+          '<span class="mono app-meta"><span class="app-est"></span><span class="app-tipo"></span></span>' +
           '<h2 class="dsp app-name"></h2>' +
-          '<p class="app-desc"></p>' +
-          (feats ? '<ul class="app-feats">' + feats + '</ul>' : '') +
-          '<div class="app-foot">' +
-            (a.pagina
-              ? '<a class="btn btn--main app-ver"><span>Ver app <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>'
-              : listo
-              ? '<a class="btn btn--main" target="_blank" rel="noopener"><span>Descargar <svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M4 20h16"/></svg></span></a>'
-              : '<button class="btn btn--off" type="button" disabled><span>Próximamente</span></button><span class="mono app-note">Aviso por mis redes cuando salga</span>') +
-          '</div>' +
-        '</div>';
-      card.querySelector('.wnum').textContent = String(i + 1).padStart(2, '0');
-      var img = card.querySelector('.app-logo');
-      if (a.logo) { img.src = a.logo; img.alt = 'Logo de ' + a.nombre; } else { img.remove(); }
-      var badge = card.querySelector('.app-badge');
-      badge.classList.add(listo ? 'app-badge--ok' : 'app-badge--soon');
-      badge.firstChild.textContent = a.estado || (listo ? 'Disponible' : 'Próximamente');
-      card.querySelector('.app-sys').textContent = a.sistema || '';
-      card.querySelector('.app-name').textContent = a.nombre;
-      card.querySelector('.app-desc').textContent = a.detalle || '';
-      var lis = card.querySelectorAll('.app-feats li span');
-      (a.funciones || []).forEach(function (f, j) { lis[j].textContent = f; });
-      if (a.pagina) card.querySelector('.app-ver').href = a.pagina.replace(/\.html$/, '');
-      else if (listo) card.querySelector('.app-foot a').href = a.descarga;
+          '<span class="app-det"></span>' +
+          '<span class="mono app-sys"></span>' +
+        '</span>' +
+        (card.href ? '<svg class="ic app-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' : '');
+      var media = card.querySelector('.app-media');
+      if (a.logo) {
+        var img = document.createElement('img');
+        img.src = a.logo; img.alt = ''; img.width = 88; img.height = 88; img.loading = 'lazy';
+        media.appendChild(img);
+      } else { media.classList.add('dsp', 'notranslate'); media.textContent = (a.nombre || '?').slice(0, 2); }
+      var est = card.querySelector('.app-est');
+      est.textContent = a.estado || (listo ? 'Disponible' : 'Próximamente');
+      est.classList.add(listo ? 'app-est--ok' : 'app-est--soon');
+      var set = function (sel, txt) { var el = card.querySelector(sel); if (txt) el.textContent = txt; else el.remove(); };
+      set('.app-tipo', a.tipo); set('.app-name', a.nombre); set('.app-det', a.detalle); set('.app-sys', a.sistema);
       appsBox.appendChild(card);
+      var t = dirTipo(a.tipo);
+      if (t) {
+        var ya = tipos.filter(function (x) { return x.dir === t; })[0];
+        if (ya) ya.n++; else tipos.push({ dir: t, nombre: a.tipo, n: 1 });
+      }
+      return { el: card, tipo: t, texto: plano([a.nombre, a.tipo, a.detalle, a.sistema].concat(a.funciones || []).join(' ')) };
     });
+
+    var filtrar = function () {
+      var n = 0;
+      fichas.forEach(function (f) {
+        var si = (!tipoOn || f.tipo === tipoOn) && busca.split(/\s+/).every(function (p) { return f.texto.indexOf(p) >= 0; });
+        f.el.hidden = !si;
+        if (si) n++;
+      });
+      vacio.hidden = n > 0;
+      bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.tipo === tipoOn)); });
+    };
+    var tipoDeHash = function () {
+      var h = (location.hash || '').slice(1);
+      return tipos.some(function (t) { return t.dir === h; }) ? h : '';
+    };
+
+    if (tipos.length > 1) {
+      var chips = document.createElement('div');
+      chips.className = 'apps-tipos';
+      chips.setAttribute('role', 'group');
+      chips.setAttribute('aria-label', 'Filtrar por tipo');
+      [{ dir: '', nombre: 'Todas', n: fichas.length }].concat(tipos).forEach(function (t) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'pf-ychip'; b.dataset.tipo = t.dir;
+        b.innerHTML = '<span><span></span> <span class="apps-cant"></span></span>';
+        b.firstChild.firstChild.textContent = t.nombre;
+        b.querySelector('.apps-cant').textContent = t.n;
+        b.addEventListener('click', function () {
+          tipoOn = t.dir;
+          // El filtro queda en la dirección (/apps#streaming): se comparte y vuelve con Atrás
+          history.replaceState(null, '', location.pathname + location.search + (tipoOn ? '#' + tipoOn : ''));
+          filtrar();
+        });
+        chips.appendChild(b);
+      });
+      bar.appendChild(chips);
+      tipoOn = tipoDeHash();
+      window.addEventListener('hashchange', function () { tipoOn = tipoDeHash(); filtrar(); });
+    }
+    if (fichas.length >= BUSCAR_DESDE) {
+      var inp = document.createElement('input');
+      inp.type = 'search'; inp.className = 'apps-buscar'; inp.placeholder = 'Buscar app';
+      inp.setAttribute('aria-label', 'Buscar app');
+      inp.addEventListener('input', function () { busca = plano(inp.value); filtrar(); });
+      bar.appendChild(inp);
+    }
+    bar.hidden = !bar.children.length;
+    filtrar();
   }
 
   // Discord: copiar usuario
