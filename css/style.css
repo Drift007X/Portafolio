@@ -232,6 +232,7 @@ a.wcard:focus-visible { outline: 2px solid var(--pulse); outline-offset: 3px; }
 
 /* ── Páginas internas ── */
 .page { position: relative; overflow: hidden; padding: 64px 0 120px; min-height: calc(100vh - 73px - 100px); }
+.page > .wrap { position: relative; }
 .page-title { margin: 0; font-size: clamp(64px, 8vw, 112px); line-height: .85; }
 .page .work-head { margin-bottom: 40px; }
 

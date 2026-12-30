@@ -163,6 +163,23 @@ window.SITE = {
       "descarga": "https://github.com/DriftWebs/DrageSound-versiones/releases/latest"
     },
     {
+      "nombre": "DrageSound Lite",
+      "tipo": "Música",
+      "logo": "assets/img/apps/dragesound-lite.webp",
+      "estado": "Disponible",
+      "pagina": "dragesound-lite.html",
+      "repo": "DriftWebs/DrageSoundLitePC-versiones",
+      "detalle": "El hermano liviano de DrageSound: buscás, le das play y suena, sin exigirle a tu PC.",
+      "funciones": [
+        "Busca en YouTube Music, YouTube y SoundCloud",
+        "Entrá a los Jams de tus amigos",
+        "Trae tus Me gusta y playlists de DrageSound",
+        "La música sigue aunque cierres la ventana"
+      ],
+      "sistema": "Windows 10/11",
+      "descarga": "https://github.com/DriftWebs/DrageSoundLitePC-versiones/releases/latest"
+    },
+    {
       "nombre": "Dragetube",
       "tipo": "Streaming",
       "logo": "assets/img/apps/dragetube.webp",

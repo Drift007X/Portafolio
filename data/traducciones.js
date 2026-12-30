@@ -46,5 +46,10 @@ window.TRADUCCIONES = {
   "Descargar para Windows": "Download for Windows",
   "Abrí el instalador. Se instala solo, sin pasos.": "Open the installer. It installs itself, no steps.",
   "Se actualiza sola al abrirla. ¿Algo falla? Escribime por Discord.": "It updates itself when opened. Something broken? Message me on Discord.",
+  "El hermano liviano de DrageSound: buscás, le das play y suena, sin exigirle a tu PC.": "DrageSound's lightweight sibling: search, hit play and listen, without straining your PC.",
+  "Busca en YouTube Music, YouTube y SoundCloud": "Searches YouTube Music, YouTube and SoundCloud",
+  "Entrá a los Jams de tus amigos": "Join your friends' Jams",
+  "Trae tus Me gusta y playlists de DrageSound": "Imports your DrageSound likes and playlists",
+  "La música sigue aunque cierres la ventana": "Music keeps playing when you close the window",
   "← Volver a Apps": "← Back to Apps"
 };
